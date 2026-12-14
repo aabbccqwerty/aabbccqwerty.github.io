@@ -1,6 +1,8 @@
-#gvb{--teal:#104746;--ink:#232225;--deep:#333134;--paper:#fff;--gold:#ad8f52;--mast:155px;--sans:"DM Sans",Arial,sans-serif}
+#gvb{--teal:#104746;--ink:#232225;--deep:#333134;--paper:#fff;--gold:#ad8f52;--mast:155px;--footer-height:50px;--sans:"DM Sans",Arial,sans-serif}
 #gvb .notice,#gvb .mast,#gvb .features{font:400 14px/1.3 var(--sans);text-transform:uppercase}
-#gvb .notice{display:grid;place-items:center;text-align:center;padding:0 12px;background:var(--teal);color:white;height:33px;letter-spacing:.035em;font-size:12px}
+/* Keep a solid top edge for Safari's optional toolbar tint. */
+html{scroll-padding-top:56px}
+#gvb .notice{position:sticky;top:0;z-index:5;display:grid;place-items:center;text-align:center;padding:0 12px;background:var(--teal);color:white;min-height:33px;letter-spacing:.035em;font-size:12px}
 #gvb .mast{text-align:center;background:white;border-bottom:1px solid #eee}
 #gvb .wordmark{display:grid;place-items:center;height:89px}
 #gvb .wordmark img{width:170px;display:block}
@@ -10,7 +12,7 @@
 #gvb-menu a[aria-current],#gvb-menu a[href]:hover{color:#885f18}
 #gvb .open-menu{display:none}
 #gvb .features{display:grid;position:relative;background:#151515;color:white}
-#gvb .story{position:relative;grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .8s,visibility 0s .8s;height:max(480px,calc(100svh - var(--mast)));isolation:isolate}
+#gvb .story{position:relative;grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .8s,visibility 0s .8s;height:max(480px,calc(100svh - var(--mast) - var(--footer-height)));isolation:isolate}
 #gvb .story.selected{opacity:1;visibility:visible;transition-delay:0s;z-index:1}
 #gvb .story img{height:100%;width:100%;object-fit:cover;display:block;object-position:50% 38%}
 #gvb .story[data-index="1"] img{object-position:50% 25%}
@@ -108,6 +110,55 @@
  width:min(100%,var(--cover-height) * 1.12);object-position:center 31%;
  filter:grayscale(1);mask-image:linear-gradient(90deg,transparent,black 18%,black 82%,transparent);
 }
+/* Awards. One linked container per category, in reading order at every width. */
+#gvb .award-directory{width:min(86%,1140px);margin:auto;padding-block:clamp(16px,2vw,32px)}
+#gvb .award-entry{
+ display:flex;align-items:center;gap:4.5%;
+ padding-block:clamp(24px,2.4vw,38px);text-decoration:none;
+}
+#gvb .award-entry+.award-entry{border-top:1px solid #dedcd5}
+#gvb .award-image{overflow:hidden;width:27%;aspect-ratio:1.7}
+#gvb .award-info{flex:1;display:flex;align-items:center;justify-content:space-between;gap:6%}
+#gvb .award-link{flex:none}
+#gvb .award-image img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 38%}
+#gvb .award-entry[href="#award-community"] img{object-position:50% 46%}
+#gvb .award-entry h2{color:var(--teal);margin-bottom:12px}
+#gvb .award-entry p{max-width:54ch;color:#383e3d}
+#gvb :is(.award-link,.award-nominate){
+ display:inline-flex;align-items:center;gap:12px;font:500 var(--small-size)/1.4 var(--sans);
+ text-transform:uppercase;letter-spacing:.055em;color:#805d23;
+}
+#gvb :is(.award-link,.award-nominate) span{font-size:1.35rem;line-height:1}
+#gvb .award-entry:is(:hover,:focus-visible) .award-link{text-decoration:underline;text-underline-offset:5px}
+#gvb .award-selection{display:grid;grid-template-columns:1fr 1fr;background:#0b302f;color:#fff}
+#gvb .award-selection>div{align-self:center;justify-self:end;width:min(86%,570px);padding:clamp(44px,5vw,84px) 10% clamp(44px,5vw,84px) 0}
+#gvb .award-selection>img{display:block;width:100%;height:0;min-height:100%;object-fit:cover;object-position:60% 42%}
+#gvb .award-selection h2{margin-bottom:20px}
+#gvb .award-selection p+p{margin-top:14px}
+#gvb .award-selection p a{text-decoration:underline;text-underline-offset:4px}
+#gvb .selection-note{color:#cedbd8;font-size:var(--small-size)}
+#gvb .award-nominate{background:#ead29e;color:#102f2d;min-height:50px;padding:14px 24px;margin-top:28px}
+#gvb .award-nominate:hover{background:#f6e1b6;text-decoration:none}
+@media(prefers-reduced-motion:no-preference){
+ #gvb .award-image img{transition:transform .5s ease}
+ #gvb .award-entry:is(:hover,:focus-visible) img{transform:scale(1.035)}
+}
+@media(max-width:1024px){
+ #gvb .award-directory{width:90%}
+ #gvb .award-image{width:34%;aspect-ratio:1.35}
+ #gvb .award-info{flex-direction:column;align-items:flex-start;gap:16px}
+ #gvb .award-selection>div{width:90%;padding-right:8%}
+}
+@media(max-width:767px){
+ #gvb .award-directory{width:min(89%,520px);padding-block:6px}
+ #gvb .award-entry{flex-direction:column;gap:20px;align-items:stretch;padding:28px 0}
+ #gvb .award-image{width:100%;aspect-ratio:1.9}
+ #gvb .award-entry h2{margin-bottom:8px}
+ #gvb .award-selection{grid-template-columns:1fr}
+ #gvb .award-selection>div{width:min(89%,520px);padding:38px 0;justify-self:center}
+ #gvb .award-selection>img{height:auto;aspect-ratio:1.85}
+}
+
 /* Biography. Each chapter is one reversible row that stacks on phones. */
 #gvb .gv-life{--space:clamp(44px,5.3vw,84px);--ivory:#f8f6f0}
 #gvb .gv-life figure{margin:0;text-align:center}
@@ -260,38 +311,34 @@
  #gvb .gv-portraits h3{font-size:25px;margin-top:16px}
 }
 
-/* The same five destinations as the masthead, with the wordmark linking home. */
+/* Shared footer. The desktop slideshow leaves room for the whole strip. */
 #gvb .gv-footer{
- --footer-gold:#885f18;
- background:#fff;
- border-top:1px solid #eee;
- color:var(--ink);
- font:400 16px/1.5 var(--sans);
+ display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
+ min-height:var(--footer-height);padding-inline:clamp(16px,1.6vw,36px);gap:0 20px;
+ background:#f4f4f3;color:#3d3d3d;font:400 .75rem/1.4 var(--sans);
+ text-transform:uppercase;letter-spacing:.03em;
 }
-#gvb .gv-footer-inner{width:min(86%,1140px);margin:auto;padding-top:clamp(28px,3.2vw,48px)}
-#gvb .gv-signature{display:flex;align-items:center;gap:clamp(18px,3.6vw,58px)}
-#gvb .gv-signature:before,#gvb .gv-signature:after{
- content:"";flex:1;height:1px;background:linear-gradient(90deg,#a28a6020,#a28a6099);
-}
-#gvb .gv-signature:after{transform:scaleX(-1)}
-#gvb .gv-signature img{display:block;width:170px}
-#gvb .gv-footer nav{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 clamp(26px,4vw,64px);margin:18px auto 22px}
-#gvb .gv-footer nav a{display:flex;align-items:center;min-height:44px;font:400 .875rem/1.3 var(--sans);text-transform:uppercase}
-#gvb .gv-footer a:hover,#gvb .gv-footer nav a[aria-current],#gvb .gv-footer button:hover{color:var(--footer-gold);text-decoration:none}
-#gvb .gv-footer :focus-visible{outline:2px solid var(--footer-gold);outline-offset:3px}
-#gvb .gv-footer-base{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #e6e6e6;padding:12px 0 16px}
-#gvb .gv-footer small{font-size:.8125rem;color:#59595b}
-#gvb .gv-top{background:none;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0;border:0;font-size:.875rem;white-space:nowrap}
-#gvb .gv-top svg{color:var(--footer-gold)}
-@media(prefers-reduced-motion:no-preference){
- #gvb .gv-top svg,#gvb .gv-footer a,#gvb .gv-footer button{transition:color .2s,transform .2s}
- #gvb .gv-top:hover svg{transform:translateY(-3px)}
+#gvb .gv-footer nav,#gvb .gv-footer-base{display:flex;align-items:center;flex-wrap:wrap;gap:0 clamp(16px,1.8vw,32px)}
+#gvb .gv-footer nav a{display:flex;align-items:center;min-height:44px}
+#gvb .gv-footer small{font-size:.6875rem}
+#gvb .gv-footer-base{gap:0 12px;flex-wrap:nowrap}
+#gvb .gv-top{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;margin-right:-10px;background:none;border:0}
+#gvb .gv-footer :is(a:hover,button:hover,[aria-current]){color:#80591d}
+#gvb .gv-footer a[aria-current]{text-decoration:underline;text-underline-offset:4px}
+#gvb .gv-footer :focus-visible{outline:2px solid var(--teal);outline-offset:1px}
+@media(max-width:899px){
+ #gvb .gv-footer{font-size:.6875rem;letter-spacing:normal}
+ #gvb .gv-footer nav{gap:0 14px}
+ #gvb .gv-footer-base{gap:0 2px}
+ #gvb .gv-footer small{font-size:.625rem}
 }
 @media(max-width:767px){
- #gvb .gv-footer-inner{width:89%}
- #gvb .gv-footer nav{max-width:310px;margin:14px auto 16px;gap:0 20px}
- #gvb .gv-signature img{width:132px}
- #gvb .gv-footer nav a{font-size:.8125rem}
- #gvb .gv-footer small{font-size:.75rem;text-wrap:balance}
- #gvb .gv-top{font-size:.8125rem;gap:6px}
+ #gvb .gv-footer{flex-direction:column;align-items:stretch;padding-top:4px}
+ #gvb .gv-footer-base{justify-content:space-between}
+ #gvb .gv-footer nav{justify-content:space-between}
+ #gvb .gv-footer nav a{min-height:30px}
+ #gvb .gv-top{height:36px}
+}
+@media(max-width:540px){
+ #gvb .gv-footer nav{display:grid;grid-template-columns:repeat(3,auto);gap:0 10px}
 }
