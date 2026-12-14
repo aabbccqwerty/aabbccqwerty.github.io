@@ -108,8 +108,49 @@
  width:min(100%,var(--cover-height) * 1.12);object-position:center 31%;
  filter:grayscale(1);mask-image:linear-gradient(90deg,transparent,black 18%,black 82%,transparent);
 }
-#gvb .gvb-read .gvb-lead{margin:0 0 44px}
-#gvb .gvb-section{padding-top:clamp(36px,5vw,72px)}
+/* Biography. Each chapter is one reversible row that stacks on phones. */
+#gvb .gv-life{--space:clamp(44px,5.3vw,84px);--ivory:#f8f6f0}
+#gvb .gv-life figure{margin:0;text-align:center}
+#gvb .gv-life img{display:block;width:100%;height:auto;margin:auto}
+#gvb .life-chapter{
+ display:flex;align-items:center;justify-content:space-between;gap:8%;
+ width:min(88%,1080px);margin:auto;padding-block:var(--space);
+}
+#gvb .life-chapter>*{flex:1;min-width:0}
+#gvb .life-teaching .life-chapter{flex-direction:row-reverse}
+#gvb .life-beginnings,#gvb .life-writing{background:var(--ivory)}
+#gvb .life-beginnings img{width:min(68%,300px);mix-blend-mode:multiply;filter:grayscale(1) sepia(.26) contrast(1.3) brightness(1.27)}
+#gvb .life-teaching img{aspect-ratio:1.3;object-fit:cover;filter:sepia(.17)}
+#gvb .gv-life figcaption{font-size:var(--small-size);line-height:1.5;margin-top:15px;color:#625e54;text-wrap:balance}
+#gvb .life-chapter figcaption a{text-decoration:underline;text-underline-offset:3px}
+#gvb .life-chapter figcaption a:hover{color:var(--teal)}
+#gvb .life-date{text-transform:uppercase;letter-spacing:.13em;font:500 var(--small-size)/1.4 var(--sans);color:#805d23}
+#gvb .gv-life h2{color:var(--teal);margin:16px 0 20px}
+#gvb .gv-life p+p{margin-top:1em}
+#gvb .life-pages{display:flex;gap:2%;width:94%;margin:auto}
+#gvb .life-pages img{width:49%;box-shadow:0 5px 16px #59401f20,0 1px 3px #59401f22}
+#gvb .life-writing figcaption{margin-top:24px}
+#gvb .life-quote{padding:var(--space) 6%;background:#0b302f;color:#fff}
+#gvb .life-quote blockquote{font:400 var(--section-size)/1.32 var(--heading);margin:auto;max-width:42ch;text-wrap:balance}
+#gvb .life-quote figcaption{color:#ecd298;letter-spacing:.15em;text-transform:uppercase;margin-top:22px}
+#gvb .life-legacy{width:min(89%,670px);margin:auto;padding-block:var(--space);text-align:center;text-wrap:pretty}
+#gvb .life-legacy img{width:68px}
+#gvb .life-legacy nav{display:flex;flex-wrap:wrap;gap:0 32px;justify-content:center;margin-top:22px}
+#gvb .life-legacy a{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--teal);font:500 var(--small-size)/1.4 var(--sans);letter-spacing:.055em;text-transform:uppercase}
+#gvb .life-legacy a span{color:#805d23;font-size:1.25rem}
+@media(max-width:1024px){
+ #gvb .life-chapter{gap:5%;width:90%}
+ #gvb .life-chapter>div{flex:1.2}
+ #gvb .life-teaching img{aspect-ratio:1}
+}
+@media(max-width:767px){
+ #gvb .gv-life .life-chapter{width:min(89%,540px);flex-direction:column;gap:30px;align-items:stretch}
+ #gvb .life-teaching img{aspect-ratio:1.3}
+ #gvb .life-beginnings img{width:min(56%,200px)}
+ #gvb .life-date{font-size:.8rem}
+ #gvb .gv-life h2{margin:12px 0 14px}
+ #gvb .life-legacy nav{flex-direction:column;align-items:center}
+}
 #gvb .date:before{content:'';width:36px;height:1px;background:currentColor}
 #gvb .nom-content{width:min(88%,800px);margin:auto;padding:clamp(32px,3.2vw,56px) 0 64px}
 #gvb .entry h2{font:400 clamp(28px,2.4vw,38px)/1.2 var(--sans);color:var(--teal);margin-bottom:10px}
