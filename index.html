@@ -450,19 +450,19 @@
 </footer>
 <template id="gvb-home"><section class="features" aria-label="Awards highlights"><article class="story" data-index="0">
  <img src="photos/conversation.jpg" alt="A dentist and patient smiling as they talk" loading="eager">
- <div class="caption"><h1>Clinical Excellence Award</h1><p>For outstanding skill and care in everyday clinical practice.</p><a class="home-action" href="#award-clinical">About this award <span aria-hidden="true">›</span></a><a class="home-action programme-link" href="#programme">Explore the programme <span aria-hidden="true">›</span></a></div>
+ <div class="caption"><h1>Clinical Excellence Award</h1><p>For outstanding skill and care in everyday clinical practice.</p><a class="home-action" href="#award-clinical"><span class="slide-action">About this award <span aria-hidden="true">›</span></span><span class="story-action">More<span class="sr"> about Clinical Excellence Award</span></span></a><a class="home-action programme-link" href="#programme">Explore the programme <span aria-hidden="true">›</span></a></div>
  </article><article class="story" data-index="1">
  <img src="photos/mentorship.jpg" alt="Two colleagues talking in an office" loading="lazy">
- <div class="caption"><h2>Education and Mentorship Award</h2><p>For those who teach, train and lift up the next generation.</p><a class="home-action" href="#award-education">About this award <span aria-hidden="true">›</span></a></div>
+ <div class="caption"><h2>Education and Mentorship Award</h2><p>For those who teach, train and lift up the next generation.</p><a class="home-action" href="#award-education"><span class="slide-action">About this award <span aria-hidden="true">›</span></span><span class="story-action">More<span class="sr"> about Education and Mentorship Award</span></span></a></div>
  </article><article class="story" data-index="2">
  <img src="photos/smile.jpg" alt="A smiling child at a dental visit" loading="lazy">
- <div class="caption"><h2>Community Impact Award</h2><p>For work that brings dental care to the people who need it most.</p><a class="home-action" href="#award-community">About this award <span aria-hidden="true">›</span></a></div>
+ <div class="caption"><h2>Community Impact Award</h2><p>For work that brings dental care to the people who need it most.</p><a class="home-action" href="#award-community"><span class="slide-action">About this award <span aria-hidden="true">›</span></span><span class="story-action">More<span class="sr"> about Community Impact Award</span></span></a></div>
  </article><article class="story" data-index="3">
  <img src="photos/students.jpg" alt="Three students walking together" loading="lazy">
- <div class="caption"><h2>Emerging Talent Award</h2><p>For dental professionals early in their career who already set a high standard.</p><a class="home-action" href="#award-emerging">About this award <span aria-hidden="true">›</span></a></div>
+ <div class="caption"><h2>Emerging Talent Award</h2><p>For dental professionals early in their career who already set a high standard.</p><a class="home-action" href="#award-emerging"><span class="slide-action">About this award <span aria-hidden="true">›</span></span><span class="story-action">More<span class="sr"> about Emerging Talent Award</span></span></a></div>
  </article><article class="story" data-index="4">
  <img src="assets/greene-vardiman-black.jpg" alt="Archival portrait of Greene Vardiman Black" loading="lazy">
- <div class="caption"><h2>Greene Vardiman Black</h2><p>1836–1915 · Dentist, researcher and teacher</p><a class="home-action" href="#about">About G.V. Black <span aria-hidden="true">›</span></a></div>
+ <div class="caption"><h2>Greene Vardiman Black</h2><p>1836–1915 · Dentist, researcher and teacher</p><a class="home-action" href="#about"><span class="slide-action">About G.V. Black <span aria-hidden="true">›</span></span><span class="story-action">More<span class="sr"> about Greene Vardiman Black</span></span></a></div>
  </article><div class="arrows"><button aria-label="Previous slide" data-shift="-1"></button><button aria-label="Next slide" data-shift="1"></button></div><div class="controls"><button class="playback" aria-label="Pause slideshow"></button><div class="switcher" role="group" aria-label="Choose a feature"><button aria-label="Clinical Excellence Award" aria-pressed="true"></button><button aria-label="Education and Mentorship Award" aria-pressed="false"></button><button aria-label="Community Impact Award" aria-pressed="false"></button><button aria-label="Emerging Talent Award" aria-pressed="false"></button><button aria-label="Greene Vardiman Black" aria-pressed="false"></button></div></div></section></template><template id="gvb-programme"><section class="home-section" aria-labelledby="home-programme-title">
   <div class="home-wrap">
    <div class="home-center">
@@ -955,6 +955,7 @@ function initFeatures() {
   const dots = [...stage.querySelectorAll('.switcher button')];
   const play = stage.querySelector('.playback');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const stacked = matchMedia('(max-width: 767px)');
   let paused = reduced.matches;
   let index = 0;
   let timer;
@@ -963,15 +964,15 @@ function initFeatures() {
     clearTimeout(timer);
     play.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow');
     play.classList.toggle('paused', paused);
-    if (!paused && !document.hidden) {
+    if (!stacked.matches && !paused && !document.hidden) {
       timer = setTimeout(() => show(index + 1), 5500);
     }
   }
   function show(next) {
     index = (next + stories.length) % stories.length;
     stories.forEach((story, i) => {
-      story.classList.toggle('selected', i === index);
-      story.inert = i !== index;
+      story.classList.toggle('selected', !stacked.matches && i === index);
+      story.inert = !stacked.matches && i !== index;
       dots[i].setAttribute('aria-pressed', String(i === index));
     });
     schedule();
@@ -992,16 +993,19 @@ function initFeatures() {
     if (event.target !== play && event.target.matches(':focus-visible')) pause();
   });
   stage.addEventListener('keydown', event => {
-    if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+    if (stacked.matches || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
     event.preventDefault();
     pause();
     show(index + (event.key === 'ArrowLeft' ? -1 : 1));
     dots[index].focus();
   });
+  const updateLayout = () => show(index);
+  stacked.addEventListener('change', updateLayout);
   reduced.addEventListener('change', pause);
   document.addEventListener('visibilitychange', schedule);
   disposeFeatures = () => {
     clearTimeout(timer);
+    stacked.removeEventListener('change', updateLayout);
     reduced.removeEventListener('change', pause);
     document.removeEventListener('visibilitychange', schedule);
   };

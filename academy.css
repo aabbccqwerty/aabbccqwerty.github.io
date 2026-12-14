@@ -23,8 +23,6 @@
  #gvb .story[data-index="4"] img{position:absolute;width:min(68%,96svh);right:3%;mask-image:linear-gradient(90deg,transparent,#000 22%,#000 79%,transparent)}
 }
 @media(max-width:767px){
- #gvb .caption a.programme-link{color:#805c1c;margin-left:0}
- #gvb .caption a:first-of-type{margin-right:18px}
  #gvb .story[data-index="4"] img{object-position:50% 22%}
 }
 #gvb .story:after{position:absolute;content:"";inset:0;background:linear-gradient(0deg,#000c,transparent 49%),radial-gradient(ellipse at left bottom,#0009,transparent 65%);pointer-events:none}
@@ -32,7 +30,9 @@
 #gvb .caption :is(h1,h2){font:400 clamp(32px,3.05vw,58px)/1.12 var(--sans);color:inherit;letter-spacing:.005em}
 #gvb .caption p{font:400 18px/1.4 var(--sans);text-transform:none;margin:9px 0}
 #gvb .caption a{display:inline-flex;align-items:center;gap:6px;color:#f3d494;font-size:14px;min-height:40px;letter-spacing:.04em}
-#gvb .caption a span{font-size:24px;line-height:1;margin-bottom:3px}
+#gvb .slide-action{display:inline-flex;align-items:center;gap:6px}
+#gvb .caption a .slide-action>span,#gvb .programme-link span{font-size:24px;line-height:1;margin-bottom:3px}
+#gvb .story-action{display:none}
 
 #gvb .controls{display:flex;align-items:center;position:absolute;z-index:2;bottom:12px;left:calc(3% - 10px)}
 #gvb .switcher{display:flex}
@@ -60,27 +60,23 @@
 @media(max-width:767px){
  #gvb .notice{font-size:10px;min-height:32px;height:auto;padding:7px}
  #gvb .mast{position:relative}
- #gvb .wordmark{height:64px}
- #gvb .wordmark img{width:124px}
- #gvb .open-menu{display:flex;align-items:center;position:absolute;left:6px;top:8px;justify-content:center;width:48px;height:48px;background:none;border:none;font-size:21px}
+ #gvb .wordmark{height:52px}
+ #gvb .wordmark img{width:112px}
+ #gvb .open-menu{display:flex;align-items:center;position:absolute;left:2px;top:2px;justify-content:center;width:48px;height:48px;background:none;border:none;font-size:21px}
  #gvb .nav-toggle-label{position:absolute;clip-path:inset(50%)}
  #gvb-menu{display:none}
  #gvb .open-menu[aria-expanded=true]~nav{display:grid;height:auto;padding:8px}
  #gvb-menu a{padding:12px}
- #gvb .story:after{display:none}
- #gvb .controls{left:0;bottom:0;width:100%;justify-content:center;background:#fff}
- #gvb .switcher button{width:36px;height:46px}
- #gvb .switcher button:before{background:#bcc6c6}
- #gvb .switcher button[aria-pressed=true]:before{background:var(--teal)}
- #gvb .playback:before{border-color:var(--teal)}
- #gvb .playback.paused:before{border-color:transparent transparent transparent var(--teal)}
- #gvb .features{background:#fff;padding-bottom:46px}
- #gvb .story{display:block;height:auto;background:#fff;color:#191919}
- #gvb .story img{height:clamp(270px,42svh,520px);aspect-ratio:auto}
- #gvb .caption{position:static;padding:22px 20px 10px}
- #gvb .caption :is(h1,h2){font-size:23px}
- #gvb .caption p{font-size:16px;margin:4px 0 0}
- #gvb .caption a{color:#805c1c;font-size:13px;min-height:44px}
+ /* On phones every feature is a regular article, in reading order. */
+ #gvb .features{display:block;background:white}
+ #gvb .features :is(.controls,.arrows,.slide-action,.programme-link),#gvb .story:after{display:none}
+ #gvb .story{height:auto;opacity:1;visibility:visible;transition:none;color:#222}
+ #gvb .story img{height:auto;aspect-ratio:16/9}
+ #gvb .caption{position:static;padding:13px 12px 2px}
+ #gvb .caption :is(h1,h2){font-size:clamp(14px,3.6vw,18px);line-height:1.25}
+ #gvb .caption p{font:400 clamp(13.5px,3.4vw,17px)/1.32 Georgia,serif;margin:2px 0 0}
+ #gvb .caption a{color:#886619;font-size:13px;min-height:40px;min-width:64px}
+ #gvb .story-action{display:inline}
  #gvb .colophon{padding:20px 14px;flex-direction:column;font-size:11px}
  #gvb .colophon nav{justify-content:center;gap:6px 16px}
 }
@@ -164,10 +160,6 @@
  #gvb .page-cover:after{background:linear-gradient(90deg,#0b2323 30%,rgba(11,35,35,.8) 45%,transparent 75%)}
 }
 @media(max-width:767px){
- #gvb .arrows{inset:auto 6px 1px;justify-content:space-between;pointer-events:none}
- #gvb .arrows button{pointer-events:auto;width:44px;height:44px;background:white;color:var(--teal);border-color:transparent}
- #gvb .switcher button{width:clamp(29px,9vw,36px)}
- #gvb .selected img{animation:none}
  #gvb .page-cover{display:block;min-height:0;--cover-height:clamp(155px,43vw,285px)}
  #gvb .page-cover picture{position:static;width:100%;height:var(--cover-height);padding:0;background:#0b2323}
  #gvb .page-cover:after{display:none}
