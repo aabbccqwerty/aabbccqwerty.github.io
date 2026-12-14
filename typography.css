@@ -1,0 +1,84 @@
+/* Shared type for the site and the brand guide. Optima is device-local. */
+@font-face {
+  font-family:"DM Sans";
+  src:url("fonts/dm-sans.woff2") format("woff2");
+  font-weight:400 600;
+  font-display:swap;
+}
+@font-face {
+  font-family:Marcellus;
+  src:url("fonts/marcellus.woff2") format("woff2");
+  font-weight:400;
+  font-display:swap;
+}
+#gvb {
+  --heading:Optima, "Optima Nova", Marcellus, Georgia, serif;
+  --sans:"DM Sans", Arial, sans-serif;
+  --title-size:clamp(2rem, 1.5rem + 2vw, 3.5rem);
+  --section-size:clamp(1.625rem, 1.375rem + 1vw, 2.25rem);
+  --sub-size:clamp(1.25rem, 1.125rem + .5vw, 1.625rem);
+  --lead-size:clamp(1rem, .9rem + .45vw, 1.25rem);
+  --body-size:clamp(1rem, .95rem + .2vw, 1.125rem);
+  --small-size:.875rem;
+  font:400 var(--body-size)/1.6 var(--sans);
+}
+#gvb #gvb-main :where(h1,h2,h3,h4,summary,.home-related-title,.aw-pan-title,.type-sample,.home-namesake-name,.recipient) {
+  font:400 var(--sub-size)/1.23 var(--heading);
+  letter-spacing:.005em;
+  text-wrap:balance;
+  overflow-wrap:break-word;
+  text-transform:none;
+}
+#gvb #gvb-main h2 {
+  font-size:var(--section-size);
+  line-height:1.17;
+}
+#gvb #gvb-main :is(h1,.caption h2,.type-sample) {
+  font-size:var(--title-size);
+  letter-spacing:.018em;
+  line-height:1.1;
+  text-transform:uppercase;
+}
+#gvb #gvb-main .caption :is(h1,h2) {max-width:29ch}
+#gvb #gvb-main :is(.guide h2,.gv-evening figure+h2) {font-size:var(--sub-size)}
+#gvb #gvb-main :is(.home-text,.guide p,.gv-times>*,.gv-evening section>p:not([class]),.gv-portraits details p,.brand-section p:not([class]),.nom-content section>p:not([class]),.aw-pan-line) {
+  font:400 var(--body-size)/1.6 var(--sans);
+}
+#gvb #gvb-main :is(.caption p,.page-cover p:not(.date),.ad-lead,.gvb-lead,.gv-when) {
+  font:400 var(--lead-size)/1.48 var(--sans);
+}
+#gvb #gvb-main :is(.nom-form input,.nom-form textarea,.nom-form select,.nom-form label,.nom-form legend) {
+  font:400 1rem/1.5 var(--sans);
+}
+#gvb #gvb-main .nom-form :is(legend,label:not(.nom-opt,.nom-check)) {font-weight:500}
+#gvb #gvb-main :is(.date,.gv-disclosure,.preview-note,.ad-crumb,.aw-note,.breadcrumbs,.gvb-note,.home-namesake-years,.gv-portraits article>p,.note,.photo-label,.form-result) {
+  font:400 var(--small-size)/1.5 var(--sans);
+}
+#gvb #gvb-main :is(.caption a,.nom-submit,.aw-btn,.ad-btn,.aw-pan-action,.home-related-action,.gv-explore a) {
+  font:500 var(--small-size)/1.4 var(--sans);
+  text-transform:uppercase;
+  letter-spacing:.055em;
+}
+#gvb #gvb-main .gv-portraits summary {font-size:1.125rem;text-transform:none}
+#gvb #gvb-main .type-table {font:400 var(--small-size)/1.5 var(--sans)}
+#gvb .notice,#gvb .colophon {font-size:.75rem}
+#gvb .mast {font-size:var(--small-size)}
+#gvb .colophon nav {gap:clamp(10px,1.2vw,20px)}
+@media(max-width:1050px) {
+  #gvb-menu{padding-inline:0}
+  #gvb .colophon{flex-wrap:wrap;justify-content:center;gap:8px}
+  #gvb .colophon nav{justify-content:center}
+}
+@media(max-width:767px) {
+  #gvb .notice {font-size:.6875rem;letter-spacing:.025em}
+  #gvb .mast {font-size:1rem}
+  #gvb .colophon {font-size:.75rem}
+  #gvb #gvb-main .caption :is(h1,h2){max-width:20ch}
+  #gvb #gvb-main .caption a{font-size:.8125rem}
+  #gvb #gvb-main .page-cover h1{max-width:100%}
+  #gvb #gvb-main .type-table :is(td,th){padding:10px 5px}
+}
+@media(max-width:359px),(max-height:660px) and (max-width:767px){
+  #gvb{--title-size:1.75rem}
+  #gvb .notice{font-size:.625rem}
+}
