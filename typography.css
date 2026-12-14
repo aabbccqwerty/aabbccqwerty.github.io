@@ -61,18 +61,14 @@
 }
 #gvb #gvb-main .gv-portraits summary {font-size:1.125rem;text-transform:none}
 #gvb #gvb-main .type-table {font:400 var(--small-size)/1.5 var(--sans)}
-#gvb .notice,#gvb .colophon {font-size:.75rem}
+#gvb .notice {font-size:.75rem}
 #gvb .mast {font-size:var(--small-size)}
-#gvb .colophon nav {gap:clamp(10px,1.2vw,20px)}
 @media(max-width:1050px) {
   #gvb-menu{padding-inline:0}
-  #gvb .colophon{flex-wrap:wrap;justify-content:center;gap:8px}
-  #gvb .colophon nav{justify-content:center}
 }
 @media(max-width:767px) {
   #gvb .notice {font-size:.6875rem;letter-spacing:.025em}
   #gvb .mast {font-size:1rem}
-  #gvb .colophon {font-size:.75rem}
   #gvb #gvb-main .caption :is(h1,h2){max-width:20ch}
   #gvb #gvb-main .caption a{font-size:.8125rem}
   #gvb #gvb-main .page-cover h1{max-width:100%}

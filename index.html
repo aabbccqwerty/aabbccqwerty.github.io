@@ -433,20 +433,28 @@
 #gvb .nav-off{cursor:default;pointer-events:none}
 #gvb .nav-off:hover{text-decoration:none}
 </style>
-<link rel="stylesheet" href="academy.css?v=14a5826522"><link rel="stylesheet" href="slider-study.css?v=ebcc01d192"><link rel="stylesheet" href="typography.css?v=12cf7e7ff6"><div id="gvb" aria-label="GV Black Awards website design draft">
+<link rel="stylesheet" href="academy.css?v=e74171c4cc"><link rel="stylesheet" href="slider-study.css?v=ebcc01d192"><link rel="stylesheet" href="typography.css?v=e10c275a0b"><div id="gvb" aria-label="GV Black Awards website design draft">
  <a class="sr skip" href="#gvb-main">Skip to content</a>
  <div class="notice">The GV Black Awards &nbsp;·&nbsp; Recognition in dentistry</div>
 <header class="mast">
  <button class="open-menu" aria-expanded="false" aria-controls="gvb-menu"><span aria-hidden="true">☰</span><span class="nav-toggle-label">Menu</span></button>
  <a href="#home" class="wordmark"><img src="logo.svg" alt="GV Black Awards home"></a>
  <nav id="gvb-menu" aria-label="Main">
- <a href="#programme">Programme</a><a href="#awards">Awards</a><a href="#recipients">Recipients</a><a href="#ceremony">Ceremony</a><a href="#nominate">Nominations</a><a href="#about">G.V. Black</a>
+ <a href="#awards">Awards</a><a href="#recipients">Recipients</a><a href="#ceremony">Ceremony</a><a href="#nominate">Nominations</a><a href="#about">G.V. Black</a>
  </nav>
 </header>
 <main id="gvb-main" tabindex="-1"></main>
-<footer class="colophon">
-<nav aria-label="Footer"><a href="#home">Home</a><a href="#programme">Programme</a><a href="#awards">Awards</a><a href="#recipients">Recipients</a><a href="#ceremony">Ceremony</a><a href="#nominate">Nominations</a><a href="#about">G.V. Black</a><a href="#brand">Brand guide</a></nav>
-<span>© 2026 GV Black Awards. All rights reserved.</span>
+<footer class="gv-footer">
+ <div class="gv-footer-inner">
+  <div class="gv-signature">
+   <a href="#home" aria-label="GV Black Awards home"><img src="logo.svg" alt="GV Black Awards"></a>
+  </div>
+  <nav aria-label="Footer"><a href="#awards">Awards</a><a href="#recipients">Recipients</a><a href="#ceremony">Ceremony</a><a href="#nominate">Nominations</a><a href="#about">G.V. Black</a></nav>
+  <div class="gv-footer-base">
+   <small>© 2026 GV Black Awards. All rights reserved.</small>
+   <button type="button" class="gv-top">Back to top <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21V4M5 11l7-7 7 7"/></svg></button>
+  </div>
+ </div>
 </footer>
 <template id="gvb-home"><section class="features" aria-label="Awards highlights"><article class="story" data-index="0">
  <img src="photos/conversation.jpg" alt="A dentist and patient smiling as they talk" loading="eager">
@@ -1081,6 +1089,11 @@ function setupNomination(form) {
   });
 }
 
+document.querySelector('.gv-top').addEventListener('click', () => {
+  document.querySelector('.mast .wordmark').focus({preventScroll:true});
+  window.scrollTo({top:0, behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+});
+
 (()=>{
 const root=document.getElementById('gvb');const main=root.querySelector('main');const menu=root.querySelector('#gvb-menu');const toggle=root.querySelector('.open-menu');let current='home';
 function setMenuOpen(open) {
@@ -1090,7 +1103,7 @@ function setMenuOpen(open) {
 function closeMenu(){setMenuOpen(false)}
 function updateCurrentNavigation(page) {
   const section = page.startsWith('award-') ? 'awards' : page;
-  menu.querySelectorAll('a').forEach(link => {
+  root.querySelectorAll('#gvb-menu a, .gv-footer nav a').forEach(link => {
     if (link.hash === '#' + section) {
       link.setAttribute('aria-current', page === section ? 'page' : 'true');
     } else {
@@ -1101,7 +1114,7 @@ function updateCurrentNavigation(page) {
 function remember(){if(window.openai?.setWidgetState)window.openai.setWidgetState({modelContent:{version:2,page:current},privateContent:{}}).catch(()=>{})}
 function render(name,save=false){if(!root.querySelector('#gvb-'+name))name='home';current=name;main.replaceChildren(root.querySelector('#gvb-'+name).content.cloneNode(true));initFeatures();animatePage(main);closeMenu();updateCurrentNavigation(name);const form=main.querySelector('form');if(form)setupNomination(form);if(save)remember()}
 root.addEventListener('click',e=>{
-  const a=e.target.closest('a[href^="#"]');if(!a)return;const dest=a.getAttribute('href').slice(1);if(dest.startsWith('brand-')){e.preventDefault();root.querySelector('#'+dest)?.scrollIntoView({block:'start',behavior:'auto'});return}if(dest==='gvb-main')return;e.preventDefault();const fromMobileMenu = menu.contains(a) && toggle.getAttribute('aria-expanded') === 'true';if(location.hash!==a.hash)history.pushState(null,"",a.hash);render(dest,true);if(root.getBoundingClientRect().top<0)root.scrollIntoView({block:'start'});if(fromMobileMenu || a.classList.contains('home-action'))main.focus();});
+  const a=e.target.closest('a[href^="#"]');if(!a)return;const dest=a.getAttribute('href').slice(1);if(dest.startsWith('brand-')){e.preventDefault();root.querySelector('#'+dest)?.scrollIntoView({block:'start',behavior:'auto'});return}if(dest==='gvb-main')return;e.preventDefault();const fromMobileMenu = menu.contains(a) && toggle.getAttribute('aria-expanded') === 'true';if(location.hash!==a.hash)history.pushState(null,"",a.hash);render(dest,true);if(root.getBoundingClientRect().top<0)root.scrollIntoView({block:'start'});if(fromMobileMenu || a.closest('.gv-footer, .home-action'))main.focus({preventScroll:true});});
 toggle.addEventListener('click', () => setMenuOpen(toggle.getAttribute('aria-expanded') === 'false'));
 window.matchMedia('(max-width: 767px)').addEventListener('change', closeMenu);
 root.addEventListener('keydown', event => {
