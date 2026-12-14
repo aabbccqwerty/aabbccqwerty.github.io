@@ -433,9 +433,14 @@
 #gvb .nav-off{cursor:default;pointer-events:none}
 #gvb .nav-off:hover{text-decoration:none}
 </style>
-<link rel="stylesheet" href="academy.css?v=ba558e5a86"><link rel="stylesheet" href="slider-study.css?v=ebcc01d192"><link rel="stylesheet" href="typography.css?v=e10c275a0b"><div id="gvb" aria-label="GV Black Awards website design draft">
+<link rel="stylesheet" href="academy.css?v=f0f2d8d0bd"><link rel="stylesheet" href="slider-study.css?v=37a6e6929e"><link rel="stylesheet" href="typography.css?v=e10c275a0b"><div id="gvb" aria-label="GV Black Awards website design draft">
  <a class="sr skip" href="#gvb-main">Skip to content</a>
- <div class="notice">The GV Black Awards &nbsp;·&nbsp; Recognition in dentistry</div>
+ <div class="notice">
+ <button type="button" class="notice-toggle" aria-label="Announcement" aria-expanded="true" aria-controls="gv-notice">
+  <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m2 17 10-10 10 10"/></svg>
+ </button>
+ <div id="gv-notice"><p>The GV Black Awards <span>Recognition in dentistry</span></p></div>
+</div>
 <header class="mast">
  <button class="open-menu" aria-expanded="false" aria-controls="gvb-menu"><span aria-hidden="true">☰</span><span class="nav-toggle-label">Menu</span></button>
  <a href="#home" class="wordmark"><img src="logo.svg" alt="GV Black Awards home"></a>
@@ -1122,6 +1127,14 @@ function setupNomination(form) {
     animatePage(result);
   });
 }
+
+const noticeToggle = document.querySelector('.notice-toggle');
+noticeToggle.addEventListener('click', () => {
+  const collapse = noticeToggle.getAttribute('aria-expanded') === 'true';
+  noticeToggle.setAttribute('aria-expanded', String(!collapse));
+  document.getElementById('gv-notice').setAttribute('aria-hidden', String(collapse));
+  document.getElementById('gvb').classList.toggle('notice-closed', collapse);
+});
 
 document.querySelector('.gv-top').addEventListener('click', () => {
   document.querySelector('.mast .wordmark').focus({preventScroll:true});

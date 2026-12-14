@@ -5,7 +5,7 @@
 @media (max-width:767px){
   #gvb .features{background:#072626;--edge:clamp(20px,6vw,38px)}
   #gvb .features .story{
-    display:flex;align-items:end;min-height:calc(100svh - 85px);height:auto;
+    display:flex;align-items:end;min-height:calc(100svh - var(--mast) - var(--notice-space));height:auto;
     background:#072626;color:white;
   }
   #gvb .features .story img{
