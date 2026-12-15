@@ -33,7 +33,7 @@
   font-size:var(--section-size);
   line-height:1.17;
 }
-#gvb #gvb-main :is(h1,.caption h2,.type-sample) {
+#gvb #gvb-main :is(h1:where(:not(.award-profile h1)),.caption h2,.type-sample) {
   font-size:var(--title-size);
   letter-spacing:.018em;
   line-height:1.1;
