@@ -1,0 +1,43 @@
+#gvb {
+  --logo-height: clamp(80px, 10svh, 104px);
+  --mast: calc(var(--logo-height) + 41px);
+  --maroon: #142b49;
+}
+#gvb .entry .nom-submit:hover,
+#gvb .award-profile .award-nominate:hover { background: #0b1d35; }
+#gvb .entry .form-result { background: #f2f5fa; }
+@media (min-width: 768px) {
+  #gvb .features .story {
+    height: max(480px, calc(100svh - var(--mast) - var(--notice-space)));
+  }
+}
+#gvb .notice { font-size: .6875rem; letter-spacing: .15em; }
+#gvb .mast { color: #142b49; border-color: #dcd4c5; }
+#gvb .mast, #gvb-menu, #gvb-menu a { background: #fff; }
+#gvb .wordmark { height: var(--logo-height); }
+#gvb .wordmark img { width: 202px; }
+#gvb-menu {
+  height: 40px;
+  padding: 0;
+  justify-content: center;
+  gap: clamp(22px, 5vw, 88px);
+  border-color: #e9e3d7;
+}
+#gvb-menu a {
+  display: grid;
+  align-items: center;
+  height: 100%;
+  padding: 0 3px;
+  font-size: .75rem;
+  font-weight: 500;
+  letter-spacing: .13em;
+}
+@media (max-width: 767px) {
+  #gvb { --logo-height: 56px; --mast: calc(var(--logo-height) + 1px); }
+  #gvb .notice { letter-spacing: .03em; font-size: .65rem; }
+  #gvb .wordmark img { width: 144px; }
+  #gvb .open-menu { top: 4px; }
+  #gvb.notice-closed .notice-toggle { height: var(--logo-height); }
+  #gvb-menu { height: auto; gap: 0; }
+  #gvb-menu a { min-height: 44px; }
+}
