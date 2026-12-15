@@ -13,8 +13,8 @@
   }
   #gvb .features .story[data-index="0"] img{height:55%;object-position:68% 36%}
   #gvb .features .story[data-index="0"]:after{background:linear-gradient(0deg,#181818 45%,transparent 62%)}
-  #gvb .features .story[data-index="2"] img{height:60%;object-position:50% 35%}
-  #gvb .features .story[data-index="2"]:after{background:linear-gradient(0deg,#181818 40%,transparent 57%)}
+  #gvb .features .story[data-index="1"] img{height:60%;object-position:50% 35%}
+  #gvb .features .story[data-index="1"]:after{background:linear-gradient(0deg,#181818 40%,transparent 57%)}
   #gvb .features .story[data-index="3"] img{object-position:50% 42%}
   #gvb .features .story[data-index="4"] img{object-position:43% 23%}
   #gvb .features .story[data-index="4"] img{object-position:50% 25%}
