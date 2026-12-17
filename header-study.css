@@ -1,18 +1,18 @@
 #gvb {
   --logo-height: clamp(80px, 10svh, 104px);
   --mast: calc(var(--logo-height) + 41px);
-  --maroon: #142b49;
+  --maroon: #412653;
 }
 #gvb .entry .nom-submit:hover,
-#gvb .award-profile .award-nominate:hover { background: #0b1d35; }
-#gvb .entry .form-result { background: #f2f5fa; }
+#gvb .award-profile .award-nominate:hover { background: #2d183e; }
+#gvb .entry .form-result { background: #f7f3fa; }
 @media (min-width: 768px) {
   #gvb .features .story {
     height: max(480px, calc(100svh - var(--mast) - var(--notice-space)));
   }
 }
 #gvb .notice { font-size: .6875rem; letter-spacing: .15em; }
-#gvb .mast { color: #142b49; border-color: #dcd4c5; }
+#gvb .mast { color: var(--maroon); border-color: #dcd4c5; }
 #gvb .mast, #gvb-menu, #gvb-menu a { background: #fff; }
 #gvb .wordmark { height: var(--logo-height); }
 #gvb .wordmark img { width: 202px; }
@@ -56,12 +56,11 @@
 #gvb :is(.journal,.partners,.dispatch) :is(h1,h2,h3){font:400 clamp(2rem,3vw,3rem)/1.12 var(--heading);margin:0}
 #gvb :is(.journal,.partners,.dispatch) h1{font-size:clamp(2.55rem,5vw,5rem)}
 #gvb :is(.journal,.partners,.dispatch) small{display:block;font:600 .72rem/1.5 var(--sans);text-transform:uppercase;letter-spacing:.16em;color:#80612d}
-#gvb .journal,#gvb .offers{width:min(88%,1240px);margin:clamp(32px,4vw,72px) auto}
+#gvb .journal{width:min(88%,1240px);margin:clamp(32px,4vw,72px) auto}
 #gvb .dispatch{width:min(88%,740px);margin:56px auto}
 #gvb .dispatch small{margin:42px 0 12px}
 #gvb .dispatch h1{font-size:clamp(2rem,4vw,3.5rem)}
 #gvb .dispatch img{width:100%;max-height:420px;object-fit:contain;margin:16px auto}
-#gvb .credits{background:#f7f5f0;padding:44px 6%}
 #gvb .credits div{max-width:900px;margin:auto}
 #gvb .credits span{display:flex;align-items:center;justify-content:center;gap:10px;font:600 1.8rem var(--sans);color:#555f69}
 #gvb .credits span:nth-child(2){font:400 2.2rem var(--heading)}
@@ -81,47 +80,31 @@
 #gvb .frontpage p,#gvb .dispatch p{margin:14px 0 22px;color:#484f57}
 #gvb .frontpage strong,#gvb .dispatch a{margin-top:auto;font-weight:500;color:#73531d}
 #gvb .frontpage a:hover h2{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
-#gvb .invitation{display:grid;grid-template-columns:1fr 1fr;background:#142b49;color:white}
-#gvb .invitation div{align-self:center;padding:clamp(40px,5vw,90px) 12%}
-#gvb .invitation img{width:100%;height:100%;min-height:0;object-fit:cover}
-#gvb .invitation small{color:#ead09e;margin-bottom:14px}
-#gvb .invitation p{font-size:1.16rem;max-width:37ch;margin:18px 0 28px}
-#gvb .invitation button{background:transparent;color:white;border:1px solid #dbc498;padding:14px 20px;font:500 .95rem var(--sans);cursor:pointer}
-#gvb .invitation button:hover{background:white;color:#142b49}
-#gvb .partners h2{margin:8px 0 28px}
-#gvb .offers table{width:100%;border-collapse:collapse;text-align:center}
-#gvb .offers th,#gvb .offers td{padding:16px 8px;border-bottom:1px solid #dedbd4;font-weight:400}
-#gvb .offers thead th{background:#f5f3ee;font:400 var(--sub-size)/1.3 var(--heading);border-block:1px solid #b49a68}
-#gvb .offers tr>:first-child{text-align:left;padding-left:18px}
-#gvb .terms{margin-top:20px;color:#505660;font-size:.9rem}
-#gvb .credits{text-align:center}
-#gvb .credits p{margin:24px 0 0;color:#565e68;font-size:.875rem}
-#gvb .credits div{display:grid;grid-template-columns:repeat(3,1fr)}
 @media(max-width:980px){
  #gvb .frontpage{grid-template-columns:repeat(2,1fr)}
 }
+#gvb .partners{--space:clamp(44px,5vw,84px)}
+#gvb .partner-intro,#gvb .credits{width:min(86%,1140px);margin:auto;padding-block:var(--space)}
+#gvb .partner-intro{display:grid;grid-template-columns:4fr 5fr;gap:9%;align-items:start}
+#gvb .sponsors-cover img{object-position:center 54%}
+#gvb .partner-intro h2{margin:14px 0 20px}
+#gvb .partners p{margin:12px 0;color:#414954;line-height:1.65}
+#gvb .partners a{display:inline-flex;align-items:center;gap:18px;padding:14px 20px;margin-top:16px;background:var(--maroon);color:white;text-decoration:none;font:500 .95rem var(--sans)}
+#gvb .partners a span{color:#f1dcae;font-size:.8rem;white-space:nowrap}
+#gvb .partners a:hover{text-decoration:underline;text-underline-offset:4px}
+#gvb .credits{text-align:center;border-top:1px solid #ded8cc}
+#gvb .credits div{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin:42px auto 28px}
+#gvb .credits p{font-size:.875rem;margin:0;color:#62666c}
+#gvb .partner-benefits{list-style:none;margin:0;padding:0;counter-reset:benefit}
+#gvb .partner-benefits li{position:relative;padding-left:clamp(42px,4vw,60px);counter-increment:benefit}
+#gvb .partner-benefits li+li{border-top:1px solid #ded8cc;margin-top:22px;padding-top:22px}
+#gvb .partner-benefits li:before{content:counter(benefit,decimal-leading-zero);position:absolute;left:0;font:400 1.45rem/1.25 var(--heading);color:#947640}
+#gvb .partner-benefits h3{font-size:var(--sub-size)}
+#gvb .partner-benefits p{margin:6px 0 0}
 @media(max-width:767px){
- #gvb .frontpage,#gvb .invitation,#gvb .credits div{grid-template-columns:1fr}
- #gvb .credits div{gap:24px}
- #gvb .invitation img{grid-row:1;height:52vw}
- #gvb .invitation div{padding:36px 6%}
- #gvb .invitation h1{font-size:clamp(2rem,9vw,3rem)}
- #gvb .offers thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
- #gvb .offers :is(table,tbody,tr,th,td){display:block}
- #gvb .offers tbody th{background:#f5f3ee;font:400 1.2rem var(--heading);padding:14px 10px}
- #gvb .offers td{display:flex;justify-content:space-between;padding:10px}
- #gvb .offers td:before{content:attr(data-level);color:#555}
+ #gvb .frontpage,#gvb .partner-intro,#gvb .credits div{grid-template-columns:1fr;gap:28px}
+
+ #gvb .partners a{padding-inline:12px;gap:10px}
 }
-@media print{
- #gvb:has(.partners) :is(.notice,.mast,.gv-footer,.credits,.invitation button,.skip,.invitation img){display:none}
- #gvb .invitation{display:block;background:white;color:#142b49}
- #gvb .invitation div{padding:0}
- #gvb .invitation small{color:#79591f}
- #gvb .offers{width:100%;margin:16px auto}
- #gvb .offers thead{position:static;clip-path:none;width:auto;height:auto}
- #gvb .offers table{display:table}
- #gvb .offers tbody{display:table-row-group}
- #gvb .offers tr{display:table-row}
- #gvb .offers :is(th,td){display:table-cell;font-size:10pt;padding:10px}
- #gvb .offers td:before{content:none}
-}
+#gvb .features .story[data-index="0"] img{object-position:86% 30%}
+#gvb .photo-note{display:block;font:400 .72rem var(--sans);letter-spacing:.04em;text-transform:none;margin-bottom:8px;color:white}
