@@ -127,7 +127,7 @@
 #gvb .recipient-year+.recipient-year{margin-top:clamp(56px,6vw,92px)}
 #gvb .honour-roll ul{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(56px,5vw,82px) 6%;list-style:none;margin:0;padding:0}
 #gvb .honour-roll li{width:29%}
-#gvb .honour-roll img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:linear-gradient(145deg,#f4f4fa,#d5d4e6);border-bottom:3px solid #b69759;box-shadow:0 10px 24px #3524510d}
+#gvb .honour-roll img,.honour-roll .saldanha-frame{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:linear-gradient(145deg,#f4f4fa,#d5d4e6);border-bottom:3px solid #b69759;box-shadow:0 10px 24px #3524510d}
 #gvb .honour-roll li h3{margin:23px 0 9px;font:400 clamp(1.35rem,1.95vw,1.8rem)/1.2 var(--heading);text-wrap:balance;color:var(--maroon)}
 #gvb .honour-roll li p{margin:0 auto;max-width:29ch;color:#785c2b;font:400 1rem/1.5 var(--sans);text-wrap:balance}
 #gvb .honour-roll a{display:inline-flex;align-items:center;gap:14px;color:var(--maroon);font:500 1rem var(--sans);margin-top:60px;padding:14px 26px;border:1px solid #c9a967;text-decoration:none}
@@ -138,3 +138,6 @@
  #gvb .honour-roll li h3{font-size:1.6rem;margin-top:26px}
 }
 #gvb .honour-roll li .tribute{margin-top:15px;color:#474350;line-height:1.6;text-wrap:pretty}
+/* Align Dr. Saldanha's portrait with Dr. Chouljian without stretching it. */
+#gvb .honour-roll .saldanha-frame{overflow:hidden}
+#gvb .honour-roll .saldanha-frame img{transform-origin:top center;transform:translateY(2.2%) scale(1.08);background:none;border:0;box-shadow:none}
