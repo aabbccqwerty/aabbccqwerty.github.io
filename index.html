@@ -433,7 +433,7 @@
 #gvb .nav-off{cursor:default;pointer-events:none}
 #gvb .nav-off:hover{text-decoration:none}
 </style>
-<link rel="stylesheet" href="academy.css?v=efe781f03a"><link rel="stylesheet" href="slider-study.css?v=c8145222f9"><link rel="stylesheet" href="typography.css?v=cf02c21ed0"><link rel="stylesheet" href="header-study.css?v=76764a3eff"><div id="gvb" aria-label="GV Black Awards website design draft">
+<link rel="stylesheet" href="academy.css?v=efe781f03a"><link rel="stylesheet" href="slider-study.css?v=c8145222f9"><link rel="stylesheet" href="typography.css?v=cf02c21ed0"><link rel="stylesheet" href="header-study.css?v=19e28b25be"><div id="gvb" aria-label="GV Black Awards website design draft">
  <a class="sr skip" href="#gvb-main">Skip to content</a>
  <div class="notice">
  <button type="button" class="notice-toggle" aria-label="Announcement" aria-expanded="true" aria-controls="gv-notice">
@@ -445,12 +445,12 @@
  <button class="open-menu" aria-expanded="false" aria-controls="gvb-menu"><span aria-hidden="true">☰</span><span class="nav-toggle-label">Menu</span></button>
  <a href="#home" class="wordmark"><img src="logo.svg" alt="GV Black Awards home"></a>
  <nav id="gvb-menu" aria-label="Main">
- <a href="#awards">Awards</a><a href="#recipients">Recipients</a><a href="#ceremony">Ceremony</a><a href="#nominate">Nominations</a><a href="#about">G.V. Black</a>
+ <a href="#awards">Awards</a><a href="#recipients">Recipients</a><a href="#ceremony">Ceremony</a><a href="#nominate">Nominations</a><a href="#about">G.V. Black</a><a href="#news">Dental News</a><a href="#sponsors">Sponsors</a>
  </nav>
 </header>
 <main id="gvb-main" tabindex="-1"></main>
 <footer class="gv-footer">
- <nav aria-label="Footer"><a href="#home">Home</a><a href="#awards">Awards</a><a href="#recipients">Recipients</a><a href="#ceremony">Ceremony</a><a href="#nominate">Nominations</a><a href="#about">G.V. Black</a></nav>
+ <nav aria-label="Footer"><a href="#home">Home</a><a href="#awards">Awards</a><a href="#recipients">Recipients</a><a href="#ceremony">Ceremony</a><a href="#nominate">Nominations</a><a href="#about">G.V. Black</a><a href="#news">Dental News</a><a href="#sponsors">Sponsors</a></nav>
  <div class="gv-footer-base">
   <small>© 2026 GV Black Awards. All rights reserved.</small>
   <button type="button" class="gv-top" aria-label="Back to top" title="Back to top">
@@ -832,6 +832,84 @@
   </section>
  </article>
 </template>
+<template id="gvb-news">
+ <section class="journal">
+  <header><h1>Dental News</h1><p>News and perspectives from Canadian dentistry</p></header>
+  <div class="news-tools"><small>Sample posts</small><select aria-label="Filter by topic"><option value="">All topics</option><option>Awards</option><option>Community</option><option>Mentorship</option><option>Profiles</option></select></div>
+  <div class="frontpage"><article data-topic="Awards"><a href="#news-nominations">
+  <img src="photos/applause.jpg" alt=""><small>Awards <time datetime="2026-11-27">Nov 27, 2026</time></small><h2>What makes a nomination memorable?</h2><p>Start with a specific moment when your nominee changed something for someone else.</p><strong>Read article →</strong>
+ </a></article><article data-topic="Mentorship"><a href="#news-mentorship">
+  <img src="photos/mentorship.jpg" alt=""><small>Mentorship <time datetime="2026-11-23">Nov 23, 2026</time></small><h2>Finding a mentor in your first year of practice</h2><p>A short weekly call can give a new dentist space to talk through difficult days.</p><strong>Read article →</strong>
+ </a></article><article data-topic="Community"><a href="#news-outreach">
+  <img src="photos/outreach.jpg" alt=""><small>Community <time datetime="2026-11-19">Nov 19, 2026</time></small><h2>What happens after a volunteer clinic closes?</h2><p>A community partnership can help patients find their next appointment long after a visiting team leaves.</p><strong>Read article →</strong>
+ </a></article><article data-topic="Profiles"><a href="#news-stechey">
+  <img src="photos/frank-stechey.jpg" alt=""><small>Profiles <time datetime="2026-11-15">Nov 15, 2026</time></small><h2>Dr. Frank Stechey’s life of service</h2><p>How one Canadian dentist brought his expertise to the classroom and to New York after September 11.</p><strong>Read article →</strong>
+ </a></article><article data-topic="Mentorship"><a href="#news-students">
+  <img src="photos/students.jpg" alt=""><small>Mentorship <time datetime="2026-11-11">Nov 11, 2026</time></small><h2>Three questions to ask a clinical instructor</h2><p>A few minutes after a placement can turn an observation into a lesson worth keeping.</p><strong>Read article →</strong>
+ </a></article><article data-topic="Profiles"><a href="#news-legacy">
+  <img src="photos/state-street.jpg" alt=""><small>Profiles <time datetime="2026-11-07">Nov 7, 2026</time></small><h2>The teacher behind the GV Black Awards</h2><p>A look back at G.V. Black and the role of teaching in his dental legacy.</p><strong>Read article →</strong>
+ </a></article></div>
+ </section>
+</template>
+<template id="gvb-news-nominations"><article class="dispatch">
+  <a href="#news">← Dental News</a><small>Awards <time datetime="2026-11-27">Nov 27, 2026</time></small><h1>What makes a nomination memorable?</h1>
+  <p>Start with a specific moment when your nominee changed something for someone else.</p><img src="photos/applause.jpg" alt=""><p>Imagine a colleague who helped bring dental care to a rural community. Describe the barrier residents faced, the partners your colleague brought together and what people can do locally today.</p>
+     <p>A concrete example helps readers understand the nominee’s contribution. Keep patient information private and use only details you can verify.</p>
+     <a href="#nominate">View the nomination form →</a>
+ </article></template><template id="gvb-news-mentorship"><article class="dispatch">
+  <a href="#news">← Dental News</a><small>Mentorship <time datetime="2026-11-23">Nov 23, 2026</time></small><h1>Finding a mentor in your first year of practice</h1>
+  <p>A short weekly call can give a new dentist space to talk through difficult days.</p><img src="photos/mentorship.jpg" alt=""><p>One simple way to start a mentoring relationship is to set aside fifteen minutes at the end of the week. Start with a moment that went well, then talk through one conversation you wish you could have handled differently.</p>
+     <p>For the mentor, sharing an early mistake can open up the discussion. For the new dentist, a standing invitation means there’s already a time to ask the next question.</p>
+ </article></template><template id="gvb-news-outreach"><article class="dispatch">
+  <a href="#news">← Dental News</a><small>Community <time datetime="2026-11-19">Nov 19, 2026</time></small><h1>What happens after a volunteer clinic closes?</h1>
+  <p>A community partnership can help patients find their next appointment long after a visiting team leaves.</p><img src="photos/outreach.jpg" alt=""><p>Planning for follow-up starts before the first visit. A local partner can identify who will take referrals, which services are available and how patients can reach them.</p><p>When a team returns, one useful question is how many people were able to get the care they needed next. The answer can shape everything from transportation support to the timing of the next clinic.</p>
+ </article></template><template id="gvb-news-stechey"><article class="dispatch">
+  <a href="#news">← Dental News</a><small>Profiles <time datetime="2026-11-15">Nov 15, 2026</time></small><h1>Dr. Frank Stechey’s life of service</h1>
+  <p>How one Canadian dentist brought his expertise to the classroom and to New York after September 11.</p><img src="photos/frank-stechey.jpg" alt=""><p>Following the September 11 attacks, Dr. Stechey was the only Canadian dentist invited to assist New York City’s dental identification team. His forensic work also helped dentists learn to recognize signs of abuse.</p>
+     <p>His namesake award honours people who give their time, skills and resources to improve oral health in their communities.</p>
+     <a href="#award-stechy">Explore the philanthropy award →</a>
+ </article></template><template id="gvb-news-students"><article class="dispatch">
+  <a href="#news">← Dental News</a><small>Mentorship <time datetime="2026-11-11">Nov 11, 2026</time></small><h1>Three questions to ask a clinical instructor</h1>
+  <p>A few minutes after a placement can turn an observation into a lesson worth keeping.</p><img src="photos/students.jpg" alt=""><p>What did you notice first? Asking this question can uncover details that an experienced clinician takes for granted.</p><p>When did you change your approach? This invites the instructor to explain how they responded to a patient’s uncertainty.</p><p>What should I practise next? Agree on one skill to revisit at the next session and a way to tell whether it improved.</p>
+ </article></template><template id="gvb-news-legacy"><article class="dispatch">
+  <a href="#news">← Dental News</a><small>Profiles <time datetime="2026-11-07">Nov 7, 2026</time></small><h1>The teacher behind the GV Black Awards</h1>
+  <p>A look back at G.V. Black and the role of teaching in his dental legacy.</p><img src="photos/state-street.jpg" alt=""><p>G.V. Black worked at a time when dental practitioners were still developing a common language for their work. His writing gave students and instructors a way to describe what they saw and compare techniques.</p><p>That teaching legacy lives on whenever a practitioner shares a method that a colleague can test, improve and pass along.</p><a href="#about">Read the biography →</a>
+ </article></template>
+<template id="gvb-sponsors">
+ <div class="partners">
+  <section class="invitation">
+   <div><small>GV Black Awards</small>
+    <h1>Sponsorship</h1>
+    <p>Support an evening dedicated to the people advancing dentistry across Canada.</p>
+    <button type="button" onclick="window.print()">Print or save package as PDF</button>
+   </div>
+   <img src="photos/ritz-gala.jpg" alt="A ballroom set for a formal dinner">
+  </section>
+  <section class="offers">
+   <small>Proposed benefits</small>
+   <h2>Sponsorship package</h2>
+   <table aria-label="Sponsorship benefits by level">
+    <thead><tr><th scope="col">Recognition</th><th scope="col">Presenting</th><th scope="col">Ceremony</th><th scope="col">Community</th></tr></thead>
+    <tbody>
+     <tr><th scope="row">Awards website</th><td data-level="Presenting">Lead logo</td><td data-level="Ceremony">Logo</td><td data-level="Community">Logo</td></tr>
+     <tr><th scope="row">Event program</th><td data-level="Presenting">Full page</td><td data-level="Ceremony">Half page</td><td data-level="Community">Listing</td></tr>
+     <tr><th scope="row">Ceremony screen</th><td data-level="Presenting">Lead logo</td><td data-level="Ceremony">Logo</td><td data-level="Community">—</td></tr>
+     <tr><th scope="row">Welcome from the host</th><td data-level="Presenting">Included</td><td data-level="Ceremony">—</td><td data-level="Community">—</td></tr>
+    </tbody>
+   </table>
+   <p class="terms">Draft package · Fees and benefits are unconfirmed. Sponsors would have no role in selecting recipients.</p>
+  </section>
+  <section class="credits">
+   <h2>Our sponsors</h2>
+   <div>
+    <span><svg viewBox="0 0 60 48"><path d="M0 43 23 4l6 10-17 29zm19 0L37 12l18 31H43l-6-11-6 11z"/></svg>Summit</span>
+    <span><svg viewBox="0 0 48 48"><path d="M23 23Q1 23 1 1Q23 1 23 23M25 23Q47 23 47 1Q25 1 25 23M23 25Q1 25 1 47Q23 47 23 25M25 25Q47 25 47 47Q25 47 25 25"/></svg>Bloom</span>
+    <span><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="none" stroke="currentColor" stroke-width="7"/><circle cx="24" cy="24" r="9"/></svg>ORBIT</span>
+   </div>
+   <p>Sample logos only · No sponsors confirmed</p>
+  </section>
+ </div>
+</template>
 <template id="gvb-brand">
  <div class="breadcrumbs"><a href="#home">Home</a> / Brand Guide</div>
  <article class="page"><span class="eyebrow">Identity study · Revised direction</span><h1 class="page-title">GV Black Awards.<br>A clear signature.</h1><div class="identity-hero"><img src="assets/gvb-primary-black.svg" alt="New GV Black Awards typographic logo"></div><nav class="subnav" aria-label="Brand sections"><a href="#brand-identity">Identity</a><a href="#brand-colour">Colour</a><a href="#brand-type">Typography</a><a href="#brand-applications">Applications</a><a href="#brand-build">Website system</a></nav>
@@ -867,6 +945,12 @@
 <script>let disposeFeatures = () => {};
 function initFeatures() {
   disposeFeatures();
+  const filter = document.querySelector('.news-tools select');
+  if (filter) filter.addEventListener('change', () => {
+    document.querySelectorAll('.frontpage article').forEach(post => {
+      post.hidden = !!filter.value && post.dataset.topic !== filter.value;
+    });
+  });
   const stage = document.querySelector('.features');
   if (!stage) return;
   const stories = [...stage.querySelectorAll('.story')];
@@ -1002,7 +1086,7 @@ function setMenuOpen(open) {
 }
 function closeMenu(){setMenuOpen(false)}
 function updateCurrentNavigation(page) {
-  const section = page.startsWith('award-') ? 'awards' : page;
+  const section = page.startsWith('news-') ? 'news' : page.startsWith('award-') ? 'awards' : page;
   root.querySelectorAll('#gvb-menu a, .gv-footer nav a').forEach(link => {
     if (link.hash === '#' + section) {
       link.setAttribute('aria-current', page === section ? 'page' : 'true');
@@ -1032,7 +1116,7 @@ function visit(){
   document.getElementById(target)?.scrollIntoView();
   return;
  }
- render(/^(home|programme|awards|award-(order|excellence|stechy)|recipients|ceremony|about|brand|nominate)$/.test(target)?target:'home');
+ render(/^(home|programme|awards|award-(order|excellence|stechy)|recipients|ceremony|news|news-[a-z0-9-]+|sponsors|about|brand|nominate)$/.test(target)?target:'home');
 }
 window.addEventListener('popstate',visit);
 visit();
