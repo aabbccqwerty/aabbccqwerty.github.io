@@ -272,7 +272,7 @@ html{scroll-padding-top:56px}
 
 /* Recipients and Ceremony */
 #gvb .ceremony-cover img{object-position:50% 22%}
-#gvb .recipients-cover img{object-position:50% 39%}
+#gvb .recipients-cover img{object-position:50% 25%}
 #gvb .gv-event{width:min(86%,1140px);margin:auto;padding:clamp(38px,4.2vw,74px) 0;color:#242424;--line:#ddd}
 #gvb .gv-event h2{font:400 clamp(28px,2.5vw,40px)/1.2 var(--sans);color:var(--maroon);margin-bottom:10px}
 #gvb .gv-event .gv-disclosure{font:400 15px/1.5 'DM Sans',Arial;color:#595959}
