@@ -433,7 +433,7 @@
 #gvb .nav-off{cursor:default;pointer-events:none}
 #gvb .nav-off:hover{text-decoration:none}
 </style>
-<link rel="stylesheet" href="academy.css?v=a0c581ac02"><link rel="stylesheet" href="slider-study.css?v=5526650d0a"><link rel="stylesheet" href="typography.css?v=cf02c21ed0"><link rel="stylesheet" href="header-study.css?v=63eee295c0"><div id="gvb" aria-label="GV Black Awards website design draft">
+<link rel="stylesheet" href="academy.css?v=a0c581ac02"><link rel="stylesheet" href="slider-study.css?v=5526650d0a"><link rel="stylesheet" href="typography.css?v=cf02c21ed0"><link rel="stylesheet" href="header-study.css?v=d7a6760c8f"><div id="gvb" aria-label="GV Black Awards website design draft">
  <a class="sr skip" href="#gvb-main">Skip to content</a>
  <div class="notice">
  <button type="button" class="notice-toggle" aria-label="Announcement" aria-expanded="true" aria-controls="gv-notice">
@@ -633,13 +633,12 @@
       <label class="nom-opt"><input type="radio" name="who" value="other" checked><span>Someone else</span></label>
       <label class="nom-opt"><input type="radio" name="who" value="self" class="is-self"><span>Myself</span></label>
      </fieldset>
-     <label>Your name<input name="name" autocomplete="off"></label>
-     <label>Your email<input name="email" type="email" autocomplete="off"></label>
-     <label class="nom-other">Nominee’s name<input name="nominee" autocomplete="off"></label>
-     <label class="nom-other">Nominee’s role<input name="nominee-role" autocomplete="off"></label>
-     <label class="nom-self full">Your role<input name="role" autocomplete="off"></label>
-     <label class="full">Award<select name="award"><option value="">Select an award</option><option>GV Black Order of Dentistry</option><option>Canadian Order of Dental Excellence</option><option>The Frank Stechey Dental Philanthropy Award</option></select></label>
-     <label class="full"><span class="for-other">Why should they be recognized?</span><span class="for-self">Tell us about your work and why it matters</span><textarea name="reason"></textarea></label>
+     <label>Your name<input name="name" placeholder="Your full name" autocomplete="off"></label>
+     <label>Your email<input name="email" placeholder="you@example.com" type="email" autocomplete="off"></label>
+     <label class="nom-other">Nominee’s name<input name="nominee" placeholder="Dr. Jane Smith" autocomplete="off"></label>
+     <label class="nom-other">Nominee’s role<input name="nominee-role" placeholder="General dentist, Hamilton" autocomplete="off"></label>
+     <label class="nom-self full">Your role<input name="role" placeholder="General dentist, Hamilton" autocomplete="off"></label>
+     <label class="full"><span class="for-other">Why should they be recognized?</span><span class="for-self">Tell us about your work and why it matters</span><textarea name="reason" placeholder="What did they do, who did it help and why does it matter?"></textarea></label>
      <label class="full nom-cv"><span class="for-other">Nominee’s CV</span><span class="for-self">Your CV</span>
       <span class="cv-drop"><strong class="cv-name">Choose a file or drop it here</strong><small>PDF or Word, up to 10 MB</small><input type="file" name="cv" accept=".pdf,.doc,.docx"></span></label>
      <label class="nom-check full"><input type="checkbox" name="confirm"><span class="for-other">I confirm the nominee may be contacted about this nomination.</span><span class="for-self">I confirm the information in this nomination is accurate.</span></label>
@@ -650,7 +649,7 @@
    </section>
    <section class="guide">
     <h2 tabindex="-1">Nomination guide</h2>
-    <details><summary>Who can be nominated</summary><p>Dentists and dental professionals whose work has made a lasting difference to patients, colleagues or the profession.</p></details><details><summary>What to include</summary><p>The nominee’s name and role, the award, and a short account of their work and why it matters. You may be asked for supporting evidence later.</p></details><details><summary>What happens next</summary><p>Nominations are reviewed by an independent panel. Shortlisted nominees are contacted, and recipients are announced at the ceremony.</p></details>
+    <details><summary>Who can be nominated</summary><p>Dentists and dental professionals whose work has made a lasting difference to patients, colleagues or the profession.</p></details><details><summary>What to include</summary><p>The nominee’s name and role, and a short account of their work and why it matters. You may be asked for supporting evidence later.</p></details><details><summary>What happens next</summary><p>Nominations are reviewed by an independent panel. Shortlisted nominees are contacted, and recipients are announced at the ceremony.</p></details>
     <nav><a href="#awards">See the three awards →</a><a href="#about">About G.V. Black →</a></nav>
    </section>
   </div>
@@ -1121,7 +1120,7 @@ function updateCurrentNavigation(page) {
   });
 }
 function remember(){if(window.openai?.setWidgetState)window.openai.setWidgetState({modelContent:{version:2,page:current},privateContent:{}}).catch(()=>{})}
-function render(name,save=false,selectedAward=''){if(!root.querySelector('#gvb-'+name))name='home';current=name;main.replaceChildren(root.querySelector('#gvb-'+name).content.cloneNode(true));initFeatures();animatePage(main);closeMenu();updateCurrentNavigation(name);const form=main.querySelector('form');if(form){setupNomination(form);if(selectedAward)form.elements.award.value=selectedAward};if(save)remember()}
+function render(name,save=false,selectedAward=''){if(!root.querySelector('#gvb-'+name))name='home';current=name;main.replaceChildren(root.querySelector('#gvb-'+name).content.cloneNode(true));initFeatures();animatePage(main);closeMenu();updateCurrentNavigation(name);const form=main.querySelector('form');if(form){setupNomination(form)};if(save)remember()}
 root.addEventListener('click',e=>{
   const a=e.target.closest('a[href^="#"]');if(!a)return;const dest=a.getAttribute('href').slice(1);if(dest.startsWith('brand-')){e.preventDefault();root.querySelector('#'+dest)?.scrollIntoView({block:'start',behavior:'auto'});return}if(dest==='gvb-main')return;e.preventDefault();const fromMobileMenu = menu.contains(a) && toggle.getAttribute('aria-expanded') === 'true';if(location.hash!==a.hash)history.pushState(null,"",a.hash);render(dest,true,a.dataset.award);if(root.getBoundingClientRect().top<0)root.scrollIntoView({block:'start'});if(fromMobileMenu || a.closest('.gv-footer, .home-action'))main.focus({preventScroll:true});});
 toggle.addEventListener('click', () => setMenuOpen(toggle.getAttribute('aria-expanded') === 'false'));
