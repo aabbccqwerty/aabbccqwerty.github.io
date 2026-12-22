@@ -175,3 +175,7 @@
 @media(max-width:767px){
  #gvb .nominate-band>div{grid-template-columns:1fr;gap:20px;width:min(89%,520px)}
 }
+/* One button style for every call to action, on light and dark sections. */
+#gvb #gvb-main :is(.award-nominate,.nom-submit,.partners a,.honour-roll>a){display:inline-flex;align-items:center;justify-content:center;gap:12px;box-sizing:border-box;min-height:50px;padding:14px 24px;border:0;border-radius:0;background:#ead29e;color:#222;font:500 14px/1.4 var(--sans);letter-spacing:.055em;text-transform:uppercase;text-decoration:none}
+#gvb #gvb-main :is(.award-nominate,.nom-submit,.partners a,.honour-roll>a) span{color:inherit;font-size:1.35rem;line-height:1}
+#gvb #gvb-main :is(.award-nominate,.nom-submit,.partners a,.honour-roll>a):hover{background:#f6e1b6;color:#222;text-decoration:none}
