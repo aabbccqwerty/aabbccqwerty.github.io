@@ -139,7 +139,8 @@ html{scroll-padding-top:56px}
  padding-block:clamp(24px,2.4vw,38px);text-decoration:none;
 }
 #gvb .award-entry+.award-entry{border-top:1px solid #dedcd5}
-#gvb .award-image{overflow:hidden;width:27%;aspect-ratio:1.7}
+/* Tall enough to show the portraits with the whole head in frame. */
+#gvb .award-image{overflow:hidden;width:24%;aspect-ratio:1.1}
 #gvb .award-info{flex:1;display:flex;align-items:center;justify-content:space-between;gap:6%}
 #gvb .award-link{flex:none}
 #gvb .award-image img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 38%}
@@ -167,14 +168,14 @@ html{scroll-padding-top:56px}
 }
 @media(max-width:1024px){
  #gvb .award-directory{width:90%}
- #gvb .award-image{width:34%;aspect-ratio:1.35}
+ #gvb .award-image{width:34%}
  #gvb .award-info{flex-direction:column;align-items:flex-start;gap:16px}
  #gvb .award-selection>div{width:90%;padding-right:8%}
 }
 @media(max-width:767px){
  #gvb .award-directory{width:min(89%,520px);padding-block:6px}
  #gvb .award-entry{flex-direction:column;gap:20px;align-items:stretch;padding:28px 0}
- #gvb .award-image{width:100%;aspect-ratio:1.9}
+ #gvb .award-image{width:100%}
  #gvb .award-entry h2{margin-bottom:8px}
  #gvb .award-selection{grid-template-columns:1fr}
  #gvb .award-selection>div{width:min(89%,520px);padding:38px 0;justify-self:center}
@@ -390,11 +391,11 @@ html{scroll-padding-top:56px}
 }
 
 #gvb .story[data-index="0"] .caption p{max-width:48ch;text-wrap:balance}
-#gvb .award-entry[href="#award-order"] img{object-position:50% 22%}
+#gvb .award-entry[href="#award-order"] img{object-position:50% 13%}
 #gvb .award-profile img[src$="greene-vardiman-black.jpg"]{aspect-ratio:1;object-position:center 25%}
 #gvb .stechey-bio{max-width:740px;margin:50px auto;padding-top:38px;border-top:1px solid #ddd}
 #gvb .stechey-bio h2{color:var(--maroon)}
-#gvb .award-image img[src$="frank-stechey.jpg"]{object-position:50% 37%;transform:scale(1.26)}
+#gvb .award-image img[src$="frank-stechey.jpg"]{object-position:50% 4%;transform:scale(1.26)}
 #gvb .award-profile img[src$="frank-stechey.jpg"]{aspect-ratio:1;object-position:50% 35%;clip-path:inset(0 10%)}
 #gvb .story[data-index="3"]{background:#191919}
 #gvb .story[data-index="3"] img{position:absolute;width:min(48%,73svh);right:5%;object-position:50% 35%;clip-path:inset(4% 9%);mask-image:linear-gradient(90deg,transparent 9%,black 24%,black 78%,transparent 91%)}
