@@ -107,6 +107,18 @@
  #gvb .partners a{padding-inline:12px;gap:10px}
 }
 #gvb .features .story[data-index="0"] img{object-position:86% 30%}
+@media(min-width:768px){
+ #gvb .features .story[data-index="1"] img{
+  position:absolute;inset:0 0 0 auto;
+  width:min(100%,calc(1.78 * max(480px,100svh - var(--mast) - var(--notice-space))));
+  object-position:50% 28%;
+  mask-image:linear-gradient(90deg,transparent,#000 16%);
+ }
+}
+@media(max-width:767px){
+ #gvb .features .story[data-index="1"] img{object-position:90% 35%}
+ #gvb .features .story[data-index="1"]:after{background:linear-gradient(0deg,#181818 40%,transparent 52%)}
+}
 #gvb .photo-note{display:block;font:400 .72rem var(--sans);letter-spacing:.04em;text-transform:none;margin-bottom:8px;color:white}
 
 #gvb .recipients-cover{--photo-width:57%;background:linear-gradient(120deg,#fffaf0,#f7f6f2 42%);color:var(--maroon)}
