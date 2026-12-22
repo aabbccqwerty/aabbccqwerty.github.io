@@ -153,3 +153,16 @@
 /* Align Dr. Saldanha's portrait with Dr. Chouljian without stretching it. */
 #gvb .honour-roll .saldanha-frame{overflow:hidden}
 #gvb .honour-roll .saldanha-frame img{transform-origin:top center;transform:translateY(2.2%) scale(1.08);background:none;border:0;box-shadow:none}
+#gvb .honour-roll li a{margin-top:14px;padding:10px 4px;border:0;gap:10px;font-size:.95rem;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#c9a967}
+#gvb .honour-roll li a:hover{background:none;color:#735725}
+/* Individual recipient pages */
+#gvb .recipient-profile section{grid-template-columns:32% 1fr;align-items:start}
+#gvb .recipient-profile img,#gvb .recipient-profile .saldanha-frame{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center;background:linear-gradient(145deg,#f4f4fa,#d5d4e6);border-bottom:3px solid #b69759}
+#gvb .recipient-profile .saldanha-frame{overflow:hidden}
+#gvb .recipient-profile .saldanha-frame img{transform-origin:top center;transform:translateY(2.2%) scale(1.08);background:none;border:0}
+#gvb .recipient-profile p{margin-top:16px;max-width:68ch;line-height:1.65}
+#gvb .recipient-profile .honour{margin-top:8px;color:#785c2b}
+@media(max-width:767px){
+ #gvb .recipient-profile section{grid-template-columns:1fr}
+ #gvb .recipient-profile .portrait{width:min(100%,310px)}
+}
