@@ -181,3 +181,35 @@
 #gvb #gvb-main :is(.award-nominate,.cover-link,.nom-submit,.partners a,.honour-roll>a){display:inline-flex;align-items:center;justify-content:center;gap:12px;box-sizing:border-box;min-height:50px;padding:14px 24px;border:0;border-radius:0;background:#ead29e;color:#222;font:500 14px/1.4 var(--sans);letter-spacing:.055em;text-transform:uppercase;text-decoration:none}
 #gvb #gvb-main :is(.award-nominate,.cover-link,.nom-submit,.partners a,.honour-roll>a) span{color:inherit;font-size:1.35rem;line-height:1}
 #gvb #gvb-main :is(.award-nominate,.cover-link,.nom-submit,.partners a,.honour-roll>a):hover{background:#f6e1b6;color:#222;text-decoration:none}
+/* Nominations: intro and guide beside the form */
+#gvb .nom-content{display:grid;grid-template-columns:32% 1fr;grid-template-areas:"intro form" "guide form";grid-template-rows:auto 1fr;gap:0 7%;width:min(86%,1140px);padding:clamp(44px,5vw,80px) 0 clamp(56px,6vw,96px)}
+#gvb .nom-intro{grid-area:intro;max-width:none}
+#gvb .nom-content .guide{grid-area:guide;margin-top:clamp(36px,3.6vw,56px)}
+#gvb .nom-panel{grid-area:form;align-self:start;background:#f8f6f0;border-top:3px solid #b69759;padding:clamp(28px,3.6vw,54px)}
+#gvb .entry .nom-form{margin:0;gap:26px 24px}
+#gvb #gvb-main .nom-form :is(legend,label:not(.nom-opt,.nom-check)){color:#2b2833;font-size:1rem;font-weight:500}
+#gvb #gvb-main .nom-form :is(input:not([type=radio],[type=checkbox]),select,textarea){min-height:56px;margin-top:10px;padding:14px 16px;border:1px solid #d6cfbf;border-radius:0;background-color:#fff;color:#232225;font-size:1.05rem;transition:border-color .2s,box-shadow .2s}
+#gvb #gvb-main .nom-form textarea[name=reason]{min-height:176px;line-height:1.6}
+#gvb #gvb-main .nom-form :is(input:not([type=radio],[type=checkbox]),select,textarea):hover{border-color:#a8925f}
+#gvb #gvb-main .nom-form :is(input:not([type=radio],[type=checkbox]),select,textarea):focus{outline:none;border-color:var(--maroon);box-shadow:0 0 0 3px #39266b2e}
+#gvb #gvb-main .nom-form select{appearance:none;-webkit-appearance:none;padding-right:48px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23785c2b' stroke-width='1.8'%3E%3Cpath d='m1 1 6 6 6-6'/%3E%3C/svg%3E") right 18px center/14px 9px no-repeat;cursor:pointer}
+#gvb .entry .nom-form .nom-who{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+#gvb .entry .nom-form .nom-who legend{margin-bottom:12px}
+#gvb #gvb-main .nom-form .nom-who .nom-opt{min-height:60px;gap:13px;padding:0 18px;border:1px solid #d6cfbf;background:#fff;font-size:1.05rem;transition:border-color .2s,box-shadow .2s}
+#gvb #gvb-main .nom-form .nom-who .nom-opt:hover{border-color:#a8925f}
+#gvb #gvb-main .nom-form .nom-who .nom-opt:has(input:checked){border-color:var(--maroon);box-shadow:inset 0 0 0 1px var(--maroon)}
+#gvb #gvb-main .nom-form .nom-who .nom-opt:has(input:focus-visible){box-shadow:0 0 0 3px #39266b2e}
+#gvb #gvb-main .nom-form .nom-opt input:focus-visible{outline:none}
+#gvb .entry .nom-form .nom-check{align-items:center;gap:14px;padding-top:22px;border-top:1px solid #e3dccb;cursor:pointer}
+#gvb .entry .nom-form .nom-check input{width:22px;height:22px;margin:0}
+#gvb .entry .form-result{background:#fff;border-left:3px solid #b69759}
+@media(max-width:1024px){
+ #gvb .nom-content{grid-template-columns:1fr;grid-template-areas:"intro" "form" "guide";grid-template-rows:none;width:min(88%,760px)}
+ #gvb .nom-panel{margin-top:30px}
+}
+@media(max-width:767px){
+ #gvb .nom-content{width:89%;padding:36px 0 48px}
+ #gvb .nom-panel{margin-inline:-6.2%;padding:28px 6.2% 34px}
+ #gvb .entry .nom-form{gap:22px}
+ #gvb #gvb-main .nom-form .nom-who .nom-opt{padding:0 13px;gap:10px}
+}
