@@ -121,14 +121,16 @@
 }
 #gvb .photo-note{display:block;font:400 .72rem var(--sans);letter-spacing:.04em;text-transform:none;margin-bottom:8px;color:white}
 
-#gvb :is(.recipients-cover,.ceremony-cover){--photo-width:57%;background:linear-gradient(120deg,#fffaf0,#f7f6f2 42%);color:var(--maroon)}
-#gvb :is(.recipients-cover,.ceremony-cover):after{background:linear-gradient(90deg,#f7f6f2 43%,transparent 50%)}
-#gvb :is(.recipients-cover,.ceremony-cover) h1{color:var(--maroon)}
-#gvb :is(.recipients-cover,.ceremony-cover) p{color:#413c4b;max-width:min(35vw,34ch)}
-#gvb :is(.recipients-cover,.ceremony-cover) .date{color:#735725;max-width:35vw}
+#gvb :is(.recipients-cover,.ceremony-cover,.nominations-cover,.awards-cover){--photo-width:57%;background:linear-gradient(120deg,#fffaf0,#f7f6f2 42%);color:var(--maroon)}
+#gvb :is(.recipients-cover,.ceremony-cover,.nominations-cover,.awards-cover):after{background:linear-gradient(90deg,#f7f6f2 43%,transparent 50%)}
+#gvb :is(.recipients-cover,.ceremony-cover,.nominations-cover,.awards-cover) h1{color:var(--maroon)}
+#gvb :is(.recipients-cover,.ceremony-cover,.nominations-cover,.awards-cover) p{color:#413c4b;max-width:min(35vw,34ch)}
+#gvb :is(.recipients-cover,.ceremony-cover,.nominations-cover,.awards-cover) .date{color:#735725;max-width:35vw}
 @media(max-width:767px){
- #gvb :is(.recipients-cover,.ceremony-cover) p,#gvb :is(.recipients-cover,.ceremony-cover) .date{max-width:100%}
+ #gvb :is(.recipients-cover,.ceremony-cover,.nominations-cover,.awards-cover) p,#gvb :is(.recipients-cover,.ceremony-cover,.nominations-cover,.awards-cover) .date{max-width:100%}
 }
+#gvb .nominations-cover img{object-position:50% 8%}
+#gvb .page-cover .cover-link{margin-top:24px}
 #gvb .honour-roll{background:linear-gradient(#fff 65%,#faf9fd);padding:clamp(48px,5vw,86px) 6%;text-align:center;color:var(--maroon)}
 #gvb .recipient-year{max-width:1060px;margin:auto}
 #gvb .honour-roll .recipient-year>h2{margin:0 0 clamp(36px,4vw,64px);font:400 clamp(2rem,3.5vw,3.5rem)/1.2 var(--heading);color:var(--maroon)}
@@ -176,6 +178,6 @@
  #gvb .nominate-band>div{grid-template-columns:1fr;gap:20px;width:min(89%,520px)}
 }
 /* One button style for every call to action, on light and dark sections. */
-#gvb #gvb-main :is(.award-nominate,.nom-submit,.partners a,.honour-roll>a){display:inline-flex;align-items:center;justify-content:center;gap:12px;box-sizing:border-box;min-height:50px;padding:14px 24px;border:0;border-radius:0;background:#ead29e;color:#222;font:500 14px/1.4 var(--sans);letter-spacing:.055em;text-transform:uppercase;text-decoration:none}
-#gvb #gvb-main :is(.award-nominate,.nom-submit,.partners a,.honour-roll>a) span{color:inherit;font-size:1.35rem;line-height:1}
-#gvb #gvb-main :is(.award-nominate,.nom-submit,.partners a,.honour-roll>a):hover{background:#f6e1b6;color:#222;text-decoration:none}
+#gvb #gvb-main :is(.award-nominate,.cover-link,.nom-submit,.partners a,.honour-roll>a){display:inline-flex;align-items:center;justify-content:center;gap:12px;box-sizing:border-box;min-height:50px;padding:14px 24px;border:0;border-radius:0;background:#ead29e;color:#222;font:500 14px/1.4 var(--sans);letter-spacing:.055em;text-transform:uppercase;text-decoration:none}
+#gvb #gvb-main :is(.award-nominate,.cover-link,.nom-submit,.partners a,.honour-roll>a) span{color:inherit;font-size:1.35rem;line-height:1}
+#gvb #gvb-main :is(.award-nominate,.cover-link,.nom-submit,.partners a,.honour-roll>a):hover{background:#f6e1b6;color:#222;text-decoration:none}
