@@ -121,13 +121,13 @@
 }
 #gvb .photo-note{display:block;font:400 .72rem var(--sans);letter-spacing:.04em;text-transform:none;margin-bottom:8px;color:white}
 
-#gvb .recipients-cover{--photo-width:57%;background:linear-gradient(120deg,#fffaf0,#f7f6f2 42%);color:var(--maroon)}
-#gvb .recipients-cover:after{background:linear-gradient(90deg,#f7f6f2 43%,transparent 50%)}
-#gvb .recipients-cover h1{color:var(--maroon)}
-#gvb .recipients-cover p{color:#413c4b;max-width:min(35vw,34ch)}
-#gvb .recipients-cover .date{color:#735725;max-width:35vw}
+#gvb :is(.recipients-cover,.ceremony-cover){--photo-width:57%;background:linear-gradient(120deg,#fffaf0,#f7f6f2 42%);color:var(--maroon)}
+#gvb :is(.recipients-cover,.ceremony-cover):after{background:linear-gradient(90deg,#f7f6f2 43%,transparent 50%)}
+#gvb :is(.recipients-cover,.ceremony-cover) h1{color:var(--maroon)}
+#gvb :is(.recipients-cover,.ceremony-cover) p{color:#413c4b;max-width:min(35vw,34ch)}
+#gvb :is(.recipients-cover,.ceremony-cover) .date{color:#735725;max-width:35vw}
 @media(max-width:767px){
- #gvb .recipients-cover p,#gvb .recipients-cover .date{max-width:100%}
+ #gvb :is(.recipients-cover,.ceremony-cover) p,#gvb :is(.recipients-cover,.ceremony-cover) .date{max-width:100%}
 }
 #gvb .honour-roll{background:linear-gradient(#fff 65%,#faf9fd);padding:clamp(48px,5vw,86px) 6%;text-align:center;color:var(--maroon)}
 #gvb .recipient-year{max-width:1060px;margin:auto}
