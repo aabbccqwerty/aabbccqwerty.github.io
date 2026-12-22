@@ -166,22 +166,3 @@
  #gvb .recipient-profile section{grid-template-columns:1fr}
  #gvb .recipient-profile .portrait{width:min(100%,310px)}
 }
-/* Awards on the G.V. Black page */
-#gvb .gv-honours{width:min(88%,1140px);margin:auto;padding-block:var(--space);text-align:center}
-#gvb .gv-honours>p{max-width:58ch;margin:16px auto 0;text-wrap:balance}
-#gvb .gv-honours ul{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,3.4vw,48px);list-style:none;margin:clamp(34px,4vw,56px) 0 0;padding:0;text-align:left}
-#gvb .gv-honours .award-image{width:100%;border-bottom:3px solid #b69759}
-#gvb .gv-honours .award-image img[src$="greene-vardiman-black.jpg"]{object-position:50% 13%}
-#gvb .gv-honours li a{display:block;color:var(--maroon);text-decoration:none}
-#gvb .gv-honours h3{margin:20px 0 8px;font:400 clamp(1.3rem,1.8vw,1.65rem)/1.25 var(--heading);text-wrap:balance}
-#gvb .gv-honours li a:is(:hover,:focus-visible) h3{text-decoration:underline;text-decoration-color:#c9a967;text-underline-offset:6px}
-#gvb .gv-honours li p{margin:0;font-size:1rem;line-height:1.55;color:#474350}
-#gvb .gv-honours .honoured{margin-top:16px;padding-top:14px;border-top:1px solid #ded8cc;color:var(--maroon)}
-#gvb .honoured span{display:block;margin-bottom:3px;font:500 .8rem/1.5 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#785c2b}
-#gvb .life-legacy .award-nominate{background:var(--maroon);color:white;padding:14px 24px;margin-top:26px}
-#gvb .life-legacy .award-nominate span{color:inherit}
-#gvb .life-legacy .award-nominate:hover{background:#271949}
-@media(max-width:767px){
- #gvb .gv-honours{width:min(89%,520px)}
- #gvb .gv-honours ul{grid-template-columns:1fr;gap:42px}
-}
