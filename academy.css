@@ -28,16 +28,16 @@ html{scroll-padding-top:56px}
 #gvb .story{position:relative;grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .8s,visibility 0s .8s,height .25s ease,min-height .25s ease;height:max(480px,calc(100svh - var(--mast) - var(--notice-space) - var(--footer-height)));isolation:isolate}
 #gvb .story.selected{opacity:1;visibility:visible;transition-delay:0s;z-index:1}
 #gvb .story img{height:100%;width:100%;object-fit:cover;display:block;object-position:50% 38%}
-#gvb .story[data-index="1"] img{object-position:50% 25%}
+#gvb .story[data-index="2"] img{object-position:50% 25%}
 #gvb .story[data-index="3"] img{object-position:50% 42%}
-#gvb .story[data-index="4"] img{object-position:50% 22%}
-#gvb .story[data-index="4"] img{object-position:50% 25%;filter:grayscale(1)}
+#gvb .story[data-index="1"] img{object-position:50% 22%}
+#gvb .story[data-index="1"] img{object-position:50% 25%;filter:grayscale(1)}
 @media(min-width:768px){
- #gvb .story[data-index="4"]{background:#191919}
- #gvb .story[data-index="4"] img{position:absolute;width:min(68%,96svh);right:3%;mask-image:linear-gradient(90deg,transparent,#000 22%,#000 79%,transparent)}
+ #gvb .story[data-index="1"]{background:#191919}
+ #gvb .story[data-index="1"] img{position:absolute;width:min(68%,96svh);right:3%;mask-image:linear-gradient(90deg,transparent,#000 22%,#000 79%,transparent)}
 }
 @media(max-width:767px){
- #gvb .story[data-index="4"] img{object-position:50% 22%}
+ #gvb .story[data-index="1"] img{object-position:50% 22%}
 }
 #gvb .story:after{position:absolute;content:"";inset:0;background:linear-gradient(0deg,#000c,transparent 49%),radial-gradient(ellipse at left bottom,#0009,transparent 65%);pointer-events:none}
 #gvb .caption{position:absolute;bottom:56px;left:3%;right:3%;z-index:1}
@@ -390,12 +390,8 @@ html{scroll-padding-top:56px}
 }
 
 #gvb .story[data-index="0"] .caption p{max-width:48ch;text-wrap:balance}
-#gvb .story[data-index="2"] img,#gvb .award-entry[href="#award-order"] img{object-position:50% 45%}
-#gvb .award-profile img[src="photos/order-portrait.jpg"]{object-position:center 40%}
-@media(max-width:767px){
- #gvb .features .story[data-index="2"] img{height:66%;object-position:40% 42%}
- #gvb .features .story[data-index="2"]:after{background:linear-gradient(0deg,#181818 34%,transparent 60%)}
-}
+#gvb .award-entry[href="#award-order"] img{object-position:50% 22%}
+#gvb .award-profile img[src$="greene-vardiman-black.jpg"]{aspect-ratio:1;object-position:center 25%}
 #gvb .stechey-bio{max-width:740px;margin:50px auto;padding-top:38px;border-top:1px solid #ddd}
 #gvb .stechey-bio h2{color:var(--maroon)}
 #gvb .award-image img[src$="frank-stechey.jpg"]{object-position:50% 37%;transform:scale(1.26)}
