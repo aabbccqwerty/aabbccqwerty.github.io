@@ -166,3 +166,8 @@
  #gvb .recipient-profile section{grid-template-columns:1fr}
  #gvb .recipient-profile .portrait{width:min(100%,310px)}
 }
+/* Nominations call to action on the Ceremony page */
+#gvb .nominate-band{background:var(--maroon);color:#fff;text-align:center;padding:clamp(52px,6vw,96px) 6%}
+#gvb #gvb-main .nominate-band h2{font:400 var(--section-size)/1.2 var(--heading);color:#fff;text-wrap:balance}
+#gvb .nominate-band p{max-width:50ch;margin:16px auto 0;color:#eceaf5;text-wrap:balance}
+#gvb .nominate-band .award-nominate{margin-top:30px}
