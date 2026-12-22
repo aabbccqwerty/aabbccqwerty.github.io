@@ -167,7 +167,24 @@
  #gvb .recipient-profile .portrait{width:min(100%,310px)}
 }
 /* Nominations call to action on the Ceremony page */
-#gvb .nominate-band{background:var(--maroon);color:#fff;text-align:center;padding:clamp(52px,6vw,96px) 6%}
-#gvb #gvb-main .nominate-band h2{font:400 var(--section-size)/1.2 var(--heading);color:#fff;text-wrap:balance}
-#gvb .nominate-band p{max-width:50ch;margin:16px auto 0;color:#eceaf5;text-wrap:balance}
-#gvb .nominate-band .award-nominate{margin-top:30px}
+#gvb .nominate-band{position:relative;isolation:isolate;display:flex;align-items:center;min-height:clamp(460px,44vw,640px);background:#151515;color:#fff;overflow:hidden}
+#gvb .nominate-band>img{position:absolute;z-index:-2;inset:0 0 0 auto;width:78%;height:100%;object-fit:cover;object-position:60% 30%}
+#gvb .nominate-band:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,#151515 24%,#151515d9 40%,#15151526 72%,transparent)}
+#gvb .nominate-band>div{width:min(86%,1140px);margin:auto;padding-block:clamp(48px,5vw,80px)}
+#gvb .nominate-band .band-label{display:flex;align-items:center;gap:16px;margin:0;color:#ecd298;font:500 .85rem/1.4 var(--sans);letter-spacing:.15em;text-transform:uppercase}
+#gvb .nominate-band .band-label:before{content:"";width:44px;height:1px;background:#ecd298}
+#gvb #gvb-main .nominate-band h2{max-width:13ch;margin:20px 0 0;color:#fff;font:400 clamp(2.1rem,4.4vw,4.1rem)/1.1 var(--heading);text-wrap:balance}
+#gvb .nominate-band p:not(.band-label){max-width:38ch;margin:20px 0 0;color:#f1efe9;font-size:1.1rem;line-height:1.6}
+#gvb .band-actions{display:flex;flex-wrap:wrap;gap:14px 18px;margin-top:32px}
+#gvb .nominate-band .award-nominate{margin:0}
+#gvb .band-second{display:inline-flex;align-items:center;min-height:50px;padding:14px 24px;border:1px solid #ecd298;color:#fff;font:500 var(--small-size)/1.4 var(--sans);letter-spacing:.055em;text-transform:uppercase;text-decoration:none}
+#gvb .band-second:hover{background:#ecd298;color:#222;text-decoration:none}
+#gvb .nominate-band .photo-note{margin:28px 0 0;color:#d8d5cd}
+@media(max-width:767px){
+ #gvb .nominate-band{display:block;min-height:0}
+ #gvb .nominate-band>img{position:static;display:block;width:100%;height:auto;aspect-ratio:1.25;object-position:92% 30%}
+ #gvb .nominate-band:before{aspect-ratio:1.25;inset:0 0 auto;background:linear-gradient(0deg,#151515,transparent 45%)}
+ #gvb .nominate-band>div{width:89%;padding:26px 0 48px}
+ #gvb .band-actions{flex-direction:column}
+ #gvb .band-actions a{justify-content:center}
+}
