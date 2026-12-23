@@ -440,7 +440,7 @@
 #gvb .nav-off{cursor:default;pointer-events:none}
 #gvb .nav-off:hover{text-decoration:none}
 </style>
-<link rel="stylesheet" href="academy.css?v=4e94a74063"><link rel="stylesheet" href="slider-study.css?v=5526650d0a"><link rel="stylesheet" href="typography.css?v=cf02c21ed0"><link rel="stylesheet" href="header-study.css?v=1d9fe15060"><div id="gvb" aria-label="Order of Dentistry website">
+<link rel="stylesheet" href="academy.css?v=4e94a74063"><link rel="stylesheet" href="slider-study.css?v=5526650d0a"><link rel="stylesheet" href="typography.css?v=cf02c21ed0"><link rel="stylesheet" href="header-study.css?v=778b967bf5"><div id="gvb" aria-label="Order of Dentistry website">
  <a class="sr skip" href="#gvb-main">Skip to content</a>
  <div class="notice">
  <button type="button" class="notice-toggle" aria-label="Announcement" aria-expanded="true" aria-controls="gv-notice">
@@ -452,12 +452,12 @@
  <button class="open-menu" aria-expanded="false" aria-controls="gvb-menu"><span aria-hidden="true">☰</span><span class="nav-toggle-label">Menu</span></button>
  <a href="#home" class="wordmark"><img src="order-of-dentistry.png" alt="Order of Dentistry home"></a>
  <nav id="gvb-menu" aria-label="Main">
- <a href="#about">About</a><a href="#awards">Awards</a><a href="#recipients">Recipients</a><a href="#ceremony">Ceremony</a><a href="#nominate">Nominations</a><a href="#sponsors">Sponsors</a><a href="#news">Dental News</a>
+ <a href="#about">About</a><div class="has-submenu"><a href="#awards">Awards</a><button type="button" class="submenu-toggle" aria-expanded="false" aria-controls="awards-submenu" aria-label="More awards pages"><svg aria-hidden="true" viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m2 4 4 4 4-4"/></svg></button><div class="submenu" id="awards-submenu"><a href="#ceremony">Ceremony</a><a href="#recipients">Recipients</a></div></div><a href="#nominate">Nominations</a><a href="#sponsors">Sponsors</a><a href="#news">Dental News</a>
  </nav>
 </header>
 <main id="gvb-main" tabindex="-1"></main>
 <footer class="gv-footer">
- <nav aria-label="Footer"><a href="#home">Home</a><a href="#about">About</a><a href="#awards">Awards</a><a href="#recipients">Recipients</a><a href="#ceremony">Ceremony</a><a href="#nominate">Nominations</a><a href="#sponsors">Sponsors</a><a href="#news">Dental News</a></nav>
+ <nav aria-label="Footer"><a href="#home">Home</a><a href="#about">About</a><a href="#awards">Awards</a><a href="#ceremony">Ceremony</a><a href="#recipients">Recipients</a><a href="#nominate">Nominations</a><a href="#sponsors">Sponsors</a><a href="#news">Dental News</a></nav>
  <div class="gv-footer-base">
   <small>© 2026 Order of Dentistry. All rights reserved.</small>
   <button type="button" class="gv-top" aria-label="Back to top" title="Back to top">
@@ -1050,7 +1050,39 @@
  </article>
 </template>
 </div>
-<script>let disposeFeatures = () => {};
+<script>// Awards dropdown: opens on hover or with its arrow button.
+function setupSubmenu(menu) {
+  const item = menu.querySelector('.has-submenu');
+  const toggle = item.querySelector('.submenu-toggle');
+  const setOpen = open => {
+    toggle.setAttribute('aria-expanded', String(open));
+    item.classList.toggle('open', open);
+  };
+  toggle.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') === 'false';
+    item.classList.toggle('dismissed', !open);
+    setOpen(open);
+  });
+  // After choosing a page, stay shut until the pointer leaves the item.
+  item.addEventListener('click', event => {
+    if (!event.target.closest('a')) return;
+    setOpen(false);
+    item.classList.add('dismissed');
+  });
+  item.addEventListener('mouseleave', () => item.classList.remove('dismissed'));
+  item.addEventListener('focusout', event => {
+    if (!item.contains(event.relatedTarget)) setOpen(false);
+  });
+  item.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !item.classList.contains('open')) return;
+    setOpen(false);
+    toggle.focus();
+  });
+  document.addEventListener('click', event => {
+    if (!item.contains(event.target)) setOpen(false);
+  });
+}
+let disposeFeatures = () => {};
 function initFeatures() {
   disposeFeatures();
   const topics = [...document.querySelectorAll('.news-tools button')];
@@ -1223,6 +1255,7 @@ root.addEventListener('click',e=>{
   const a=e.target.closest('a[href^="#"]');if(!a)return;const dest=a.getAttribute('href').slice(1);if(dest.startsWith('brand-')){e.preventDefault();root.querySelector('#'+dest)?.scrollIntoView({block:'start',behavior:'auto'});return}if(dest==='gvb-main')return;e.preventDefault();const fromMobileMenu = menu.contains(a) && toggle.getAttribute('aria-expanded') === 'true';if(location.hash!==a.hash)history.pushState(null,"",a.hash);render(dest,true,a.dataset.award);if(root.getBoundingClientRect().top<0)root.scrollIntoView({block:'start'});if(fromMobileMenu || a.closest('.gv-footer, .home-action'))main.focus({preventScroll:true});});
 toggle.addEventListener('click', () => setMenuOpen(toggle.getAttribute('aria-expanded') === 'false'));
 window.matchMedia('(max-width: 767px)').addEventListener('change', closeMenu);
+setupSubmenu(menu);
 root.addEventListener('keydown', event => {
   if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
     closeMenu();

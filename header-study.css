@@ -295,3 +295,22 @@
 #gvb .more-stories{width:min(88%,1140px);margin-block:64px 72px;padding-top:40px;border-top:1px solid #ddd8e6}
 #gvb #gvb-main .more-stories>h2{margin:0 0 26px;font-size:var(--section-size);color:var(--maroon)}
 @media(min-width:768px) and (max-width:980px){#gvb .more-stories article:nth-child(3){display:none}}
+/* Awards dropdown */
+#gvb .has-submenu:has(.submenu [aria-current])>a{color:#885f18;box-shadow:inset 0 -2px #ad8f52}
+#gvb .submenu-toggle{display:grid;place-items:center;padding:0;border:0;background:none;color:inherit;cursor:pointer}
+@media(min-width:768px){
+ #gvb .mast{position:relative;z-index:4}
+ #gvb .has-submenu{position:relative;display:flex;height:100%}
+ #gvb .submenu-toggle{width:20px;height:100%;margin-right:clamp(-10px,calc(38px - 5vw),0px)}
+ #gvb .submenu-toggle svg{transition:transform .2s}
+ #gvb .submenu{position:absolute;top:100%;left:-20px;min-width:184px;padding:8px 0;border-top:2px solid #bd984f;background:white;box-shadow:0 14px 30px #2b1d5226;text-align:left;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .16s,transform .16s,visibility 0s .16s}
+ #gvb .submenu a{display:flex;height:44px;padding:0 20px}
+ #gvb .submenu a:hover{background:#f7f5f1}
+ #gvb .submenu a[aria-current]{box-shadow:inset 2px 0 #ad8f52}
+ #gvb .has-submenu:is(.open,:hover:not(.dismissed)) .submenu{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+ #gvb .has-submenu:is(.open,:hover:not(.dismissed)) .submenu-toggle svg{transform:rotate(180deg)}
+}
+@media(max-width:767px){
+ #gvb .submenu-toggle{display:none}
+ #gvb .submenu a{min-height:40px;color:#5b5470;font-size:.7rem}
+}
