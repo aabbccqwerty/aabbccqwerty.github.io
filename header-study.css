@@ -252,7 +252,7 @@
 }
 /* Dental News: topic tabs and even cards */
 #gvb .news-cover img{object-position:50% 4%}
-@media(min-width:768px){#gvb #gvb-main .news-cover p{max-width:min(35vw,26ch)}}
+@media(min-width:768px){#gvb #gvb-main .news-cover p{max-width:min(35vw,26ch)}#gvb #gvb-main .recipients-cover p{max-width:min(35vw,29ch)}}
 #gvb .news-cover+.journal{width:min(88%,1140px);margin:44px auto 72px}
 #gvb .news-tools{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 30px;margin-bottom:34px}
 #gvb .news-tools button{padding:9px 0 7px;border:0;border-bottom:2px solid transparent;background:none;color:#4b4658;font:500 1rem var(--sans);white-space:nowrap;cursor:pointer}
