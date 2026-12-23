@@ -57,32 +57,11 @@
 #gvb :is(.journal,.partners,.dispatch) h1{font-size:clamp(2.55rem,5vw,5rem)}
 #gvb :is(.journal,.partners,.dispatch) small{display:block;font:600 .72rem/1.5 var(--sans);text-transform:uppercase;letter-spacing:.16em;color:#80612d}
 #gvb .journal{width:min(88%,1240px);margin:clamp(32px,4vw,72px) auto}
-#gvb .dispatch{width:min(88%,740px);margin:56px auto}
-#gvb .dispatch small{margin:42px 0 12px}
-#gvb .dispatch h1{font-size:clamp(2rem,4vw,3.5rem)}
-#gvb .dispatch img{width:100%;max-height:420px;object-fit:contain;margin:16px auto}
 #gvb .credits div{max-width:900px;margin:auto}
 #gvb .credits span{display:flex;align-items:center;justify-content:center;gap:10px;font:600 1.8rem var(--sans);color:#555f69}
 #gvb .credits span:nth-child(2){font:400 2.2rem var(--heading)}
 #gvb .credits span:last-child{letter-spacing:.14em;font-size:1.4rem}
 #gvb .credits svg{height:38px;fill:currentColor}
-#gvb .journal header{text-align:center;margin-bottom:36px}
-#gvb .journal header p{margin:12px 0;color:#535964}
-#gvb .news-tools{display:flex;align-items:center;justify-content:space-between;border-block:1px solid #d8d3c9;padding:8px 0;margin-bottom:30px}
-#gvb .news-tools select{width:auto;max-width:58%;background:white;color:inherit;font:500 1rem var(--sans);border:none;padding:10px;cursor:pointer}
-#gvb .frontpage{display:grid;grid-template-columns:repeat(3,1fr);gap:48px 3%}
-#gvb .frontpage a{display:flex;flex-direction:column;height:100%;color:inherit;text-decoration:none}
-#gvb .frontpage img{width:100%;aspect-ratio:1.56;object-fit:cover;object-position:center 36%}
-#gvb .frontpage a[href="#news-stechey"] img{object-fit:contain;background:#f6f4ef}
-#gvb :is(.frontpage,.dispatch) small{margin:22px 0 10px;letter-spacing:.1em}
-#gvb .journal time,#gvb .dispatch time{font-weight:400;letter-spacing:0;text-transform:none;color:#58606b;font-size:.86rem;margin-left:12px}
-#gvb .frontpage h2{font-size:clamp(1.4rem,1.92vw,1.85rem);line-height:1.2}
-#gvb .frontpage p,#gvb .dispatch p{margin:14px 0 22px;color:#484f57}
-#gvb .frontpage strong,#gvb .dispatch a{margin-top:auto;font-weight:500;color:#73531d}
-#gvb .frontpage a:hover h2{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
-@media(max-width:980px){
- #gvb .frontpage{grid-template-columns:repeat(2,1fr)}
-}
 #gvb .partners{--space:clamp(44px,5vw,84px)}
 #gvb .partner-intro,#gvb .credits{width:min(86%,1140px);margin:auto;padding-block:var(--space)}
 #gvb .partner-intro{display:grid;grid-template-columns:4fr 5fr;gap:9%;align-items:start}
@@ -102,7 +81,7 @@
 #gvb .partner-benefits h3{font-size:var(--sub-size)}
 #gvb .partner-benefits p{margin:6px 0 0}
 @media(max-width:767px){
- #gvb .frontpage,#gvb .partner-intro,#gvb .credits div{grid-template-columns:1fr;gap:28px}
+ #gvb .partner-intro,#gvb .credits div{grid-template-columns:1fr;gap:28px}
 
  #gvb .partners a{padding-inline:12px;gap:10px}
 }
@@ -121,13 +100,13 @@
 }
 #gvb .photo-note{display:block;font:400 .72rem var(--sans);letter-spacing:.04em;text-transform:none;margin-bottom:8px;color:white}
 
-#gvb :is(.recipients-cover,.ceremony-cover,.nominations-cover,.awards-cover){--photo-width:57%;background:linear-gradient(120deg,#fffaf0,#f7f6f2 42%);color:var(--maroon)}
-#gvb :is(.recipients-cover,.ceremony-cover,.nominations-cover,.awards-cover):after{background:linear-gradient(90deg,#f7f6f2 43%,transparent 50%)}
-#gvb :is(.recipients-cover,.ceremony-cover,.nominations-cover,.awards-cover) h1{color:var(--maroon)}
-#gvb :is(.recipients-cover,.ceremony-cover,.nominations-cover,.awards-cover) p{color:#413c4b;max-width:min(35vw,34ch)}
-#gvb :is(.recipients-cover,.ceremony-cover,.nominations-cover,.awards-cover) .date{color:#735725;max-width:35vw}
+#gvb :is(.recipients-cover,.ceremony-cover,.nominations-cover,.awards-cover,.news-cover){--photo-width:57%;background:linear-gradient(120deg,#fffaf0,#f7f6f2 42%);color:var(--maroon)}
+#gvb :is(.recipients-cover,.ceremony-cover,.nominations-cover,.awards-cover,.news-cover):after{background:linear-gradient(90deg,#f7f6f2 43%,transparent 50%)}
+#gvb :is(.recipients-cover,.ceremony-cover,.nominations-cover,.awards-cover,.news-cover) h1{color:var(--maroon)}
+#gvb :is(.recipients-cover,.ceremony-cover,.nominations-cover,.awards-cover,.news-cover) p{color:#413c4b;max-width:min(35vw,34ch)}
+#gvb :is(.recipients-cover,.ceremony-cover,.nominations-cover,.awards-cover,.news-cover) .date{color:#735725;max-width:35vw}
 @media(max-width:767px){
- #gvb :is(.recipients-cover,.ceremony-cover,.nominations-cover,.awards-cover) p,#gvb :is(.recipients-cover,.ceremony-cover,.nominations-cover,.awards-cover) .date{max-width:100%}
+ #gvb :is(.recipients-cover,.ceremony-cover,.nominations-cover,.awards-cover,.news-cover) p,#gvb :is(.recipients-cover,.ceremony-cover,.nominations-cover,.awards-cover,.news-cover) .date{max-width:100%}
 }
 #gvb .nominations-cover img{object-position:50% 8%}
 #gvb .page-cover .cover-link{margin-top:24px}
@@ -271,3 +250,47 @@
  #gvb .award-profile:not(.recipient-profile) .stechey-bio{display:block;margin:44px auto}
  #gvb .award-profile:not(.recipient-profile) .stechey-bio>p:first-of-type{margin-top:14px}
 }
+/* Dental News: topic tabs and even cards */
+#gvb .news-cover img{object-position:50% 30%}
+#gvb .news-cover+.journal{width:min(88%,1140px);margin:44px auto 72px}
+#gvb .news-tools{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 30px;margin-bottom:34px}
+#gvb .news-tools button{padding:9px 0 7px;border:0;border-bottom:2px solid transparent;background:none;color:#4b4658;font:500 1rem var(--sans);white-space:nowrap;cursor:pointer}
+#gvb .news-tools button:hover{color:var(--maroon)}
+#gvb .news-tools button[aria-pressed=true]{color:var(--maroon);border-color:#bd984f}
+#gvb .frontpage{display:grid;grid-template-columns:repeat(3,1fr);gap:34px 30px}
+#gvb .frontpage article{min-width:0;background:white;box-shadow:0 8px 28px #2b1d5217;transition:box-shadow .2s}
+#gvb .frontpage article:hover{box-shadow:0 12px 34px #2b1d522b}
+#gvb .frontpage article[hidden]{display:none}
+#gvb .frontpage a{display:flex;flex-direction:column;height:100%;color:inherit;text-decoration:none}
+#gvb .frontpage img{display:block;width:100%;aspect-ratio:1.22;object-fit:cover;object-position:center 36%}
+#gvb :is(.frontpage,.dispatch) img.portrait{object-position:50% 0;background:linear-gradient(145deg,#f4f4fa,#d5d4e6)}
+#gvb .frontpage a>div{display:flex;flex:1;flex-direction:column;padding:20px 24px 26px}
+#gvb :is(.frontpage,.dispatch) small{display:block;margin:0 0 9px;letter-spacing:.1em}
+#gvb :is(.journal,.dispatch) time{font-weight:400;letter-spacing:0;text-transform:none;color:#58606b;font-size:.86rem;margin-left:12px}
+#gvb #gvb-main .frontpage h2{font-size:1.45rem;line-height:1.2;text-wrap:balance}
+#gvb .frontpage p{margin:10px 0 0;color:#484f57}
+#gvb .frontpage strong{margin-top:auto;padding-top:20px;font-weight:500;color:#73531d}
+#gvb .frontpage a:hover h2{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+@media(max-width:980px){
+ #gvb .frontpage{grid-template-columns:repeat(2,1fr);gap:26px}
+}
+@media(max-width:767px){
+ #gvb .news-cover+.journal{margin-top:26px}
+ #gvb .news-tools{gap:4px 24px;margin-bottom:26px}
+ #gvb .frontpage{grid-template-columns:1fr}
+ #gvb .frontpage img{aspect-ratio:1.4}
+ #gvb .frontpage img.portrait{aspect-ratio:1.15}
+}
+/* Single article */
+#gvb .dispatch{width:min(88%,760px);margin:44px auto 0}
+#gvb .dispatch>a,#gvb .dispatch-body a{font-weight:500;color:#73531d}
+#gvb .dispatch small{margin:34px 0 12px}
+#gvb #gvb-main .dispatch h1{font-size:clamp(2rem,4vw,3.2rem);line-height:1.12;text-transform:none;letter-spacing:.005em;text-wrap:balance}
+#gvb .dispatch .standfirst{margin:16px 0 30px;font-size:1.25rem;line-height:1.5;color:#484f57}
+#gvb .dispatch img{display:block;width:100%;height:auto;aspect-ratio:1.5;object-fit:cover}
+#gvb .dispatch img.portrait{width:min(100%,380px);aspect-ratio:4/5}
+#gvb .dispatch-body{margin-top:34px}
+#gvb .dispatch-body p{margin:0 0 20px;font-size:1.09rem;line-height:1.75;color:#333a42}
+#gvb .more-stories{width:min(88%,1140px);margin-block:64px 72px;padding-top:40px;border-top:1px solid #ddd8e6}
+#gvb #gvb-main .more-stories>h2{margin:0 0 26px;font-size:var(--section-size);color:var(--maroon)}
+@media(min-width:768px) and (max-width:980px){#gvb .more-stories article:nth-child(3){display:none}}

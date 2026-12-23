@@ -440,7 +440,7 @@
 #gvb .nav-off{cursor:default;pointer-events:none}
 #gvb .nav-off:hover{text-decoration:none}
 </style>
-<link rel="stylesheet" href="academy.css?v=56d97f2262"><link rel="stylesheet" href="slider-study.css?v=5526650d0a"><link rel="stylesheet" href="typography.css?v=cf02c21ed0"><link rel="stylesheet" href="header-study.css?v=4a7dfdc5fe"><div id="gvb" aria-label="Order of Dentistry website">
+<link rel="stylesheet" href="academy.css?v=56d97f2262"><link rel="stylesheet" href="slider-study.css?v=5526650d0a"><link rel="stylesheet" href="typography.css?v=cf02c21ed0"><link rel="stylesheet" href="header-study.css?v=a52c27358e"><div id="gvb" aria-label="Order of Dentistry website">
  <a class="sr skip" href="#gvb-main">Skip to content</a>
  <div class="notice">
  <button type="button" class="notice-toggle" aria-label="Announcement" aria-expanded="true" aria-controls="gv-notice">
@@ -891,48 +891,98 @@
  </article>
 </template>
 <template id="gvb-news">
- <section class="journal">
-  <header><h1>Dental News</h1><p>News and perspectives from Canadian dentistry</p></header>
-  <div class="news-tools"><select aria-label="Filter by topic"><option value="">All topics</option><option>Awards</option><option>Community</option><option>Mentorship</option><option>Profiles</option></select></div>
+ <section class="page-cover news-cover" aria-labelledby="news-title">
+ <picture><img src="photos/explanation.jpg" alt="A dentist showing a dental model to her patient"></picture>
+ <div>
+  <h1 id="news-title">Dental News</h1>
+  <p>News and perspectives from Canadian dentistry</p>
+  
+ </div>
+</section>
+
+ <section class="journal" aria-label="Articles">
+  <div class="news-tools" role="group" aria-label="Filter by topic"><button type="button" aria-pressed="true" data-topic="">All</button><button type="button" aria-pressed="false" data-topic="Awards">Awards</button><button type="button" aria-pressed="false" data-topic="Community">Community</button><button type="button" aria-pressed="false" data-topic="Mentorship">Mentorship</button><button type="button" aria-pressed="false" data-topic="Profiles">Profiles</button></div>
   <div class="frontpage"><article data-topic="Awards"><a href="#news-nominations">
-  <img src="photos/applause.jpg" alt=""><small>Awards <time datetime="2026-11-27">Nov 27, 2026</time></small><h2>What makes a nomination memorable?</h2><p>Start with a specific moment when your nominee changed something for someone else.</p><strong>Read article →</strong>
+  <img src="photos/applause.jpg" alt=""><div><small>Awards <time datetime="2026-11-27">Nov 27, 2026</time></small><h2>What makes a nomination memorable?</h2><p>Start with a specific moment when your nominee changed something for someone else.</p><strong>Read article <span aria-hidden="true">→</span></strong></div>
  </a></article><article data-topic="Mentorship"><a href="#news-mentorship">
-  <img src="photos/mentorship.jpg" alt=""><small>Mentorship <time datetime="2026-11-23">Nov 23, 2026</time></small><h2>Finding a mentor in your first year of practice</h2><p>A short weekly call can give a new dentist space to talk through difficult days.</p><strong>Read article →</strong>
+  <img src="photos/mentorship.jpg" alt=""><div><small>Mentorship <time datetime="2026-11-23">Nov 23, 2026</time></small><h2>Finding a mentor in your first year of practice</h2><p>A short weekly call can give a new dentist space to talk through difficult days.</p><strong>Read article <span aria-hidden="true">→</span></strong></div>
  </a></article><article data-topic="Community"><a href="#news-outreach">
-  <img src="photos/outreach.jpg" alt=""><small>Community <time datetime="2026-11-19">Nov 19, 2026</time></small><h2>What happens after a volunteer clinic closes?</h2><p>A community partnership can help patients find their next appointment long after a visiting team leaves.</p><strong>Read article →</strong>
+  <img src="photos/outreach.jpg" alt=""><div><small>Community <time datetime="2026-11-19">Nov 19, 2026</time></small><h2>What happens after a volunteer clinic closes?</h2><p>A community partnership can help patients find their next appointment long after a visiting team leaves.</p><strong>Read article <span aria-hidden="true">→</span></strong></div>
  </a></article><article data-topic="Profiles"><a href="#news-stechey">
-  <img src="photos/frank-stechey.jpg" alt=""><small>Profiles <time datetime="2026-11-15">Nov 15, 2026</time></small><h2>Dr. Frank Stechey’s life of service</h2><p>How one Canadian dentist brought his expertise to the classroom and to New York after September 11.</p><strong>Read article →</strong>
+  <img class=portrait src="photos/recipients/stechey.webp" alt=""><div><small>Profiles <time datetime="2026-11-15">Nov 15, 2026</time></small><h2>Dr. Frank Stechey’s life of service</h2><p>How one Canadian dentist brought his expertise to the classroom and to New York after September 11.</p><strong>Read article <span aria-hidden="true">→</span></strong></div>
  </a></article><article data-topic="Mentorship"><a href="#news-students">
-  <img src="photos/students.jpg" alt=""><small>Mentorship <time datetime="2026-11-11">Nov 11, 2026</time></small><h2>Three questions to ask a clinical instructor</h2><p>A few minutes after a placement can turn an observation into a lesson worth keeping.</p><strong>Read article →</strong>
+  <img src="photos/students.jpg" alt=""><div><small>Mentorship <time datetime="2026-11-11">Nov 11, 2026</time></small><h2>Three questions to ask a clinical instructor</h2><p>A few minutes after a placement can turn an observation into a lesson worth keeping.</p><strong>Read article <span aria-hidden="true">→</span></strong></div>
  </a></article><article data-topic="Profiles"><a href="#news-legacy">
-  <img src="photos/state-street.jpg" alt=""><small>Profiles <time datetime="2026-11-07">Nov 7, 2026</time></small><h2>The teacher behind the GV Black Award</h2><p>A look back at G.V. Black and the role of teaching in his dental legacy.</p><strong>Read article →</strong>
+  <img src="photos/state-street-trimmed.jpg" alt=""><div><small>Profiles <time datetime="2026-11-07">Nov 7, 2026</time></small><h2>The teacher behind the GV Black Award</h2><p>A look back at G.V. Black and the role of teaching in his dental legacy.</p><strong>Read article <span aria-hidden="true">→</span></strong></div>
  </a></article></div>
  </section>
 </template>
 <template id="gvb-news-nominations"><article class="dispatch">
   <a href="#news">← Dental News</a><small>Awards <time datetime="2026-11-27">Nov 27, 2026</time></small><h1>What makes a nomination memorable?</h1>
-  <p>Start with a specific moment when your nominee changed something for someone else.</p><img src="photos/applause.jpg" alt=""><p>Imagine a colleague who helped bring dental care to a rural community. Describe the barrier residents faced, the partners your colleague brought together and what people can do locally today.</p>
+  <p class="standfirst">Start with a specific moment when your nominee changed something for someone else.</p><img src="photos/applause.jpg" alt=""><div class="dispatch-body"><p>Imagine a colleague who helped bring dental care to a rural community. Describe the barrier residents faced, the partners your colleague brought together and what people can do locally today.</p>
      <p>A concrete example helps readers understand the nominee’s contribution. Keep patient information private and use only details you can verify.</p>
-     <a href="#nominate">View the nomination form →</a>
- </article></template><template id="gvb-news-mentorship"><article class="dispatch">
+     <a href="#nominate">View the nomination form →</a></div>
+ </article>
+ <aside class="journal more-stories" aria-labelledby="more-news-nominations"><h2 id="more-news-nominations">More stories</h2><div class="frontpage"><article data-topic="Mentorship"><a href="#news-mentorship">
+  <img src="photos/mentorship.jpg" alt=""><div><small>Mentorship <time datetime="2026-11-23">Nov 23, 2026</time></small><h2>Finding a mentor in your first year of practice</h2><p>A short weekly call can give a new dentist space to talk through difficult days.</p><strong>Read article <span aria-hidden="true">→</span></strong></div>
+ </a></article><article data-topic="Community"><a href="#news-outreach">
+  <img src="photos/outreach.jpg" alt=""><div><small>Community <time datetime="2026-11-19">Nov 19, 2026</time></small><h2>What happens after a volunteer clinic closes?</h2><p>A community partnership can help patients find their next appointment long after a visiting team leaves.</p><strong>Read article <span aria-hidden="true">→</span></strong></div>
+ </a></article><article data-topic="Profiles"><a href="#news-stechey">
+  <img class=portrait src="photos/recipients/stechey.webp" alt=""><div><small>Profiles <time datetime="2026-11-15">Nov 15, 2026</time></small><h2>Dr. Frank Stechey’s life of service</h2><p>How one Canadian dentist brought his expertise to the classroom and to New York after September 11.</p><strong>Read article <span aria-hidden="true">→</span></strong></div>
+ </a></article></div></aside></template><template id="gvb-news-mentorship"><article class="dispatch">
   <a href="#news">← Dental News</a><small>Mentorship <time datetime="2026-11-23">Nov 23, 2026</time></small><h1>Finding a mentor in your first year of practice</h1>
-  <p>A short weekly call can give a new dentist space to talk through difficult days.</p><img src="photos/mentorship.jpg" alt=""><p>One simple way to start a mentoring relationship is to set aside fifteen minutes at the end of the week. Start with a moment that went well, then talk through one conversation you wish you could have handled differently.</p>
-     <p>For the mentor, sharing an early mistake can open up the discussion. For the new dentist, a standing invitation means there’s already a time to ask the next question.</p>
- </article></template><template id="gvb-news-outreach"><article class="dispatch">
+  <p class="standfirst">A short weekly call can give a new dentist space to talk through difficult days.</p><img src="photos/mentorship.jpg" alt=""><div class="dispatch-body"><p>One simple way to start a mentoring relationship is to set aside fifteen minutes at the end of the week. Start with a moment that went well, then talk through one conversation you wish you could have handled differently.</p>
+     <p>For the mentor, sharing an early mistake can open up the discussion. For the new dentist, a standing invitation means there’s already a time to ask the next question.</p></div>
+ </article>
+ <aside class="journal more-stories" aria-labelledby="more-news-mentorship"><h2 id="more-news-mentorship">More stories</h2><div class="frontpage"><article data-topic="Awards"><a href="#news-nominations">
+  <img src="photos/applause.jpg" alt=""><div><small>Awards <time datetime="2026-11-27">Nov 27, 2026</time></small><h2>What makes a nomination memorable?</h2><p>Start with a specific moment when your nominee changed something for someone else.</p><strong>Read article <span aria-hidden="true">→</span></strong></div>
+ </a></article><article data-topic="Community"><a href="#news-outreach">
+  <img src="photos/outreach.jpg" alt=""><div><small>Community <time datetime="2026-11-19">Nov 19, 2026</time></small><h2>What happens after a volunteer clinic closes?</h2><p>A community partnership can help patients find their next appointment long after a visiting team leaves.</p><strong>Read article <span aria-hidden="true">→</span></strong></div>
+ </a></article><article data-topic="Profiles"><a href="#news-stechey">
+  <img class=portrait src="photos/recipients/stechey.webp" alt=""><div><small>Profiles <time datetime="2026-11-15">Nov 15, 2026</time></small><h2>Dr. Frank Stechey’s life of service</h2><p>How one Canadian dentist brought his expertise to the classroom and to New York after September 11.</p><strong>Read article <span aria-hidden="true">→</span></strong></div>
+ </a></article></div></aside></template><template id="gvb-news-outreach"><article class="dispatch">
   <a href="#news">← Dental News</a><small>Community <time datetime="2026-11-19">Nov 19, 2026</time></small><h1>What happens after a volunteer clinic closes?</h1>
-  <p>A community partnership can help patients find their next appointment long after a visiting team leaves.</p><img src="photos/outreach.jpg" alt=""><p>Planning for follow-up starts before the first visit. A local partner can identify who will take referrals, which services are available and how patients can reach them.</p><p>When a team returns, one useful question is how many people were able to get the care they needed next. The answer can shape everything from transportation support to the timing of the next clinic.</p>
- </article></template><template id="gvb-news-stechey"><article class="dispatch">
+  <p class="standfirst">A community partnership can help patients find their next appointment long after a visiting team leaves.</p><img src="photos/outreach.jpg" alt=""><div class="dispatch-body"><p>Planning for follow-up starts before the first visit. A local partner can identify who will take referrals, which services are available and how patients can reach them.</p><p>When a team returns, one useful question is how many people were able to get the care they needed next. The answer can shape everything from transportation support to the timing of the next clinic.</p></div>
+ </article>
+ <aside class="journal more-stories" aria-labelledby="more-news-outreach"><h2 id="more-news-outreach">More stories</h2><div class="frontpage"><article data-topic="Awards"><a href="#news-nominations">
+  <img src="photos/applause.jpg" alt=""><div><small>Awards <time datetime="2026-11-27">Nov 27, 2026</time></small><h2>What makes a nomination memorable?</h2><p>Start with a specific moment when your nominee changed something for someone else.</p><strong>Read article <span aria-hidden="true">→</span></strong></div>
+ </a></article><article data-topic="Mentorship"><a href="#news-mentorship">
+  <img src="photos/mentorship.jpg" alt=""><div><small>Mentorship <time datetime="2026-11-23">Nov 23, 2026</time></small><h2>Finding a mentor in your first year of practice</h2><p>A short weekly call can give a new dentist space to talk through difficult days.</p><strong>Read article <span aria-hidden="true">→</span></strong></div>
+ </a></article><article data-topic="Profiles"><a href="#news-stechey">
+  <img class=portrait src="photos/recipients/stechey.webp" alt=""><div><small>Profiles <time datetime="2026-11-15">Nov 15, 2026</time></small><h2>Dr. Frank Stechey’s life of service</h2><p>How one Canadian dentist brought his expertise to the classroom and to New York after September 11.</p><strong>Read article <span aria-hidden="true">→</span></strong></div>
+ </a></article></div></aside></template><template id="gvb-news-stechey"><article class="dispatch">
   <a href="#news">← Dental News</a><small>Profiles <time datetime="2026-11-15">Nov 15, 2026</time></small><h1>Dr. Frank Stechey’s life of service</h1>
-  <p>How one Canadian dentist brought his expertise to the classroom and to New York after September 11.</p><img src="photos/frank-stechey.jpg" alt=""><p>Following the September 11 attacks, Dr. Stechey was the only Canadian dentist invited to assist New York City’s dental identification team. His forensic work also helped dentists learn to recognize signs of abuse.</p>
+  <p class="standfirst">How one Canadian dentist brought his expertise to the classroom and to New York after September 11.</p><img class=portrait src="photos/recipients/stechey.webp" alt=""><div class="dispatch-body"><p>Following the September 11 attacks, Dr. Stechey was the only Canadian dentist invited to assist New York City’s dental identification team. His forensic work also helped dentists learn to recognize signs of abuse.</p>
      <p>His namesake award honours people who give their time, skills and resources to improve oral health in their communities.</p>
-     <a href="#award-stechey">Explore the philanthropy award →</a>
- </article></template><template id="gvb-news-students"><article class="dispatch">
+     <a href="#award-stechey">Explore the philanthropy award →</a></div>
+ </article>
+ <aside class="journal more-stories" aria-labelledby="more-news-stechey"><h2 id="more-news-stechey">More stories</h2><div class="frontpage"><article data-topic="Awards"><a href="#news-nominations">
+  <img src="photos/applause.jpg" alt=""><div><small>Awards <time datetime="2026-11-27">Nov 27, 2026</time></small><h2>What makes a nomination memorable?</h2><p>Start with a specific moment when your nominee changed something for someone else.</p><strong>Read article <span aria-hidden="true">→</span></strong></div>
+ </a></article><article data-topic="Mentorship"><a href="#news-mentorship">
+  <img src="photos/mentorship.jpg" alt=""><div><small>Mentorship <time datetime="2026-11-23">Nov 23, 2026</time></small><h2>Finding a mentor in your first year of practice</h2><p>A short weekly call can give a new dentist space to talk through difficult days.</p><strong>Read article <span aria-hidden="true">→</span></strong></div>
+ </a></article><article data-topic="Community"><a href="#news-outreach">
+  <img src="photos/outreach.jpg" alt=""><div><small>Community <time datetime="2026-11-19">Nov 19, 2026</time></small><h2>What happens after a volunteer clinic closes?</h2><p>A community partnership can help patients find their next appointment long after a visiting team leaves.</p><strong>Read article <span aria-hidden="true">→</span></strong></div>
+ </a></article></div></aside></template><template id="gvb-news-students"><article class="dispatch">
   <a href="#news">← Dental News</a><small>Mentorship <time datetime="2026-11-11">Nov 11, 2026</time></small><h1>Three questions to ask a clinical instructor</h1>
-  <p>A few minutes after a placement can turn an observation into a lesson worth keeping.</p><img src="photos/students.jpg" alt=""><p>What did you notice first? Asking this question can uncover details that an experienced clinician takes for granted.</p><p>When did you change your approach? This invites the instructor to explain how they responded to a patient’s uncertainty.</p><p>What should I practise next? Agree on one skill to revisit at the next session and a way to tell whether it improved.</p>
- </article></template><template id="gvb-news-legacy"><article class="dispatch">
+  <p class="standfirst">A few minutes after a placement can turn an observation into a lesson worth keeping.</p><img src="photos/students.jpg" alt=""><div class="dispatch-body"><p>What did you notice first? Asking this question can uncover details that an experienced clinician takes for granted.</p><p>When did you change your approach? This invites the instructor to explain how they responded to a patient’s uncertainty.</p><p>What should I practise next? Agree on one skill to revisit at the next session and a way to tell whether it improved.</p></div>
+ </article>
+ <aside class="journal more-stories" aria-labelledby="more-news-students"><h2 id="more-news-students">More stories</h2><div class="frontpage"><article data-topic="Awards"><a href="#news-nominations">
+  <img src="photos/applause.jpg" alt=""><div><small>Awards <time datetime="2026-11-27">Nov 27, 2026</time></small><h2>What makes a nomination memorable?</h2><p>Start with a specific moment when your nominee changed something for someone else.</p><strong>Read article <span aria-hidden="true">→</span></strong></div>
+ </a></article><article data-topic="Mentorship"><a href="#news-mentorship">
+  <img src="photos/mentorship.jpg" alt=""><div><small>Mentorship <time datetime="2026-11-23">Nov 23, 2026</time></small><h2>Finding a mentor in your first year of practice</h2><p>A short weekly call can give a new dentist space to talk through difficult days.</p><strong>Read article <span aria-hidden="true">→</span></strong></div>
+ </a></article><article data-topic="Community"><a href="#news-outreach">
+  <img src="photos/outreach.jpg" alt=""><div><small>Community <time datetime="2026-11-19">Nov 19, 2026</time></small><h2>What happens after a volunteer clinic closes?</h2><p>A community partnership can help patients find their next appointment long after a visiting team leaves.</p><strong>Read article <span aria-hidden="true">→</span></strong></div>
+ </a></article></div></aside></template><template id="gvb-news-legacy"><article class="dispatch">
   <a href="#news">← Dental News</a><small>Profiles <time datetime="2026-11-07">Nov 7, 2026</time></small><h1>The teacher behind the GV Black Award</h1>
-  <p>A look back at G.V. Black and the role of teaching in his dental legacy.</p><img src="photos/state-street.jpg" alt=""><p>G.V. Black worked at a time when dental practitioners were still developing a common language for their work. His writing gave students and instructors a way to describe what they saw and compare techniques.</p><p>That teaching legacy lives on whenever a practitioner shares a method that a colleague can test, improve and pass along.</p><a href="#about">Read the biography →</a>
- </article></template>
+  <p class="standfirst">A look back at G.V. Black and the role of teaching in his dental legacy.</p><img src="photos/state-street-trimmed.jpg" alt=""><div class="dispatch-body"><p>G.V. Black worked at a time when dental practitioners were still developing a common language for their work. His writing gave students and instructors a way to describe what they saw and compare techniques.</p><p>That teaching legacy lives on whenever a practitioner shares a method that a colleague can test, improve and pass along.</p><a href="#about">Read the biography →</a></div>
+ </article>
+ <aside class="journal more-stories" aria-labelledby="more-news-legacy"><h2 id="more-news-legacy">More stories</h2><div class="frontpage"><article data-topic="Awards"><a href="#news-nominations">
+  <img src="photos/applause.jpg" alt=""><div><small>Awards <time datetime="2026-11-27">Nov 27, 2026</time></small><h2>What makes a nomination memorable?</h2><p>Start with a specific moment when your nominee changed something for someone else.</p><strong>Read article <span aria-hidden="true">→</span></strong></div>
+ </a></article><article data-topic="Mentorship"><a href="#news-mentorship">
+  <img src="photos/mentorship.jpg" alt=""><div><small>Mentorship <time datetime="2026-11-23">Nov 23, 2026</time></small><h2>Finding a mentor in your first year of practice</h2><p>A short weekly call can give a new dentist space to talk through difficult days.</p><strong>Read article <span aria-hidden="true">→</span></strong></div>
+ </a></article><article data-topic="Community"><a href="#news-outreach">
+  <img src="photos/outreach.jpg" alt=""><div><small>Community <time datetime="2026-11-19">Nov 19, 2026</time></small><h2>What happens after a volunteer clinic closes?</h2><p>A community partnership can help patients find their next appointment long after a visiting team leaves.</p><strong>Read article <span aria-hidden="true">→</span></strong></div>
+ </a></article></div></aside></template>
 <template id="gvb-sponsors">
  <section class="page-cover sponsors-cover" aria-labelledby="sponsors-title">
  <picture><img src="photos/ritz-gala.jpg" alt="A ballroom set for a formal dinner"></picture>
@@ -1003,12 +1053,14 @@
 <script>let disposeFeatures = () => {};
 function initFeatures() {
   disposeFeatures();
-  const filter = document.querySelector('.news-tools select');
-  if (filter) filter.addEventListener('change', () => {
+  const topics = [...document.querySelectorAll('.news-tools button')];
+  topics.forEach(button => button.addEventListener('click', () => {
+    const topic = button.dataset.topic;
+    topics.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
     document.querySelectorAll('.frontpage article').forEach(post => {
-      post.hidden = !!filter.value && post.dataset.topic !== filter.value;
+      post.hidden = !!topic && post.dataset.topic !== topic;
     });
-  });
+  }));
   const stage = document.querySelector('.features');
   if (!stage) return;
   const stories = [...stage.querySelectorAll('.story')];
